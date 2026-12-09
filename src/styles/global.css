@@ -533,7 +533,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 500; }
 .bignum:nth-child(3) strong { color: #c86fbb; }
 .facts strong { color: var(--butter); }
 .final { background: var(--orchid); }
-.final .display em { color: var(--navy); font-style: italic; text-decoration: underline; text-decoration-color: var(--butter); text-decoration-thickness: 4px; text-underline-offset: 10px; }
+.final .display em { color: var(--butter); font-style: italic; }
 .final-img:nth-of-type(odd) { box-shadow: 12px 12px 0 var(--butter); }
 .final-img:nth-of-type(even) { box-shadow: 12px 12px 0 var(--navy); }
 .plan.featured { background: var(--navy); box-shadow: 14px 14px 0 var(--butter); }
