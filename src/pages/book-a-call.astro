@@ -1,0 +1,117 @@
+---
+import Base from '../layouts/Base.astro';
+import { contact } from '../data/site';
+const field = (id: string) => `apply-${id}`;
+const selects = [
+  { name: 'role', label: 'Your role', required: true, options: ['Founder or owner', 'Director or partner', 'Manager', 'Other'] },
+  { name: 'industry', label: 'Industry', required: true, options: ['Construction or real estate', 'EPC or MEP', 'Solar', 'Manufacturing', 'Retail or outlet chain', 'E-commerce or D2C', 'Services or agency', 'Startup or new idea', 'Other'] },
+  { name: 'teamSize', label: 'Team size', required: true, options: ['Just me', '2 to 10', '11 to 50', '51 to 200', 'More than 200'] },
+  { name: 'service', label: 'What do you need help with?', required: true, options: ['ERP or business software', 'CRM', 'Website or app', 'Automation or AI', 'Branding or marketing', 'Not sure yet'] },
+  { name: 'budget', label: 'Budget for this project', required: true, options: ['Under ₹50,000', '₹50,000 to ₹1 lakh', '₹1 lakh to ₹3 lakh', '₹3 lakh to ₹5 lakh', 'More than ₹5 lakh', 'Not sure yet'] },
+  { name: 'timeline', label: 'When do you want to start?', required: true, options: ['Right away', 'Within a month', 'In 1 to 3 months', 'Just exploring'] },
+];
+---
+<Base title="Book a discovery call" description="Tell us about your business, then pick a time for a free 30-minute discovery call with Butterslate.">
+  <section class="page-hero">
+    <div class="wrap cta-grid">
+      <div>
+        <h1 class="display" style="font-size:clamp(2.4rem,5vw,4rem)">Book your discovery call</h1>
+        <p class="lede">Answer a few questions so we come to the call prepared. Then pick a time that suits you.</p>
+        <ol class="steps mt-l apply-steps">
+          <li><h2 class="h3">Tell us about your business</h2><p>About two minutes. Your answers go only to our team.</p></li>
+          <li><h2 class="h3">Pick a time</h2><p>Choose a 30-minute slot on our calendar. Your name and email are filled in for you.</p></li>
+          <li><h2 class="h3">Get a clear plan</h2><p>On the call we map how your business runs and show you what to build first, with a rough budget.</p></li>
+        </ol>
+        <p class="muted mt-m">Prefer to talk first? <a class="textlink" href={contact.whatsapp} target="_blank" rel="noopener">WhatsApp us</a> or call <a class="textlink" href={contact.phoneHref}>{contact.phone}</a>.</p>
+      </div>
+      <div class="tool">
+        <form class="form" id="apply-form" action={contact.formEndpoint} method="POST" data-calendly={contact.calendly}>
+          <input type="hidden" name="form" value="application" />
+          <input type="hidden" name="page" value="" />
+          <input type="hidden" name="plan" value="" />
+          <label class="hp" aria-hidden="true">Leave empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label>
+          <div class="row">
+            <div class="field"><label for={field('name')}>Full name</label><input id={field('name')} name="name" autocomplete="name" required /></div>
+            <div class="field"><label for={field('email')}>Work email</label><input id={field('email')} name="email" type="email" autocomplete="email" required /></div>
+          </div>
+          <div class="row">
+            <div class="field"><label for={field('phone')}>Phone or WhatsApp</label><input id={field('phone')} name="phone" type="tel" autocomplete="tel" placeholder="+91" required /></div>
+            <div class="field"><label for={field('company')}>Business name</label><input id={field('company')} name="company" autocomplete="organization" required /></div>
+          </div>
+          <div class="row">
+            {selects.slice(0, 2).map((s) => (
+              <div class="field"><label for={field(s.name)}>{s.label}</label>
+                <select id={field(s.name)} name={s.name} required={s.required}><option value="">Choose one</option>{s.options.map((o) => <option>{o}</option>)}</select></div>
+            ))}
+          </div>
+          <div class="row">
+            {selects.slice(2, 4).map((s) => (
+              <div class="field"><label for={field(s.name)}>{s.label}</label>
+                <select id={field(s.name)} name={s.name} required={s.required}><option value="">Choose one</option>{s.options.map((o) => <option>{o}</option>)}</select></div>
+            ))}
+          </div>
+          <div class="row">
+            {selects.slice(4, 6).map((s) => (
+              <div class="field"><label for={field(s.name)}>{s.label}</label>
+                <select id={field(s.name)} name={s.name} required={s.required}><option value="">Choose one</option>{s.options.map((o) => <option>{o}</option>)}</select></div>
+            ))}
+          </div>
+          <div class="field">
+            <label for={field('problem')}>What is the biggest problem you want solved?</label>
+            <textarea id={field('problem')} name="problem" required placeholder="For example: site reports come in on WhatsApp and we can't track material costs per project"></textarea>
+          </div>
+          <div class="field">
+            <label for={field('website')}>Current website (optional)</label>
+            <input id={field('website')} name="website" type="text" inputmode="url" placeholder="yourbusiness.com" />
+          </div>
+          <div><button class="btn btn-primary" type="submit">Continue to pick a time</button></div>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .apply-steps { grid-template-columns: 1fr; gap: 28px; }
+  .apply-steps :global(li) { padding: 0 0 0 68px; }
+  @media (min-width: 961px) {
+    .apply-steps :global(li::before) { position: absolute; left: 0; top: 0; margin: 0; }
+    .apply-steps :global(li::after) { top: 48px; left: 21px; width: 2px; height: calc(100% - 20px); right: auto; }
+  }
+</style>
+<script>
+  const form = document.getElementById('apply-form') as HTMLFormElement;
+  const params = new URLSearchParams(location.search);
+  const plan = params.get('plan');
+  if (plan) {
+    (form.elements.namedItem('plan') as HTMLInputElement).value = plan;
+    (form.elements.namedItem('service') as HTMLSelectElement).value = 'Website or app';
+  }
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const status = form.querySelector<HTMLElement>('.form-status')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    status.classList.remove('error');
+    status.textContent = '';
+    button.disabled = true;
+    button.textContent = 'Saving your answers...';
+    const data = new FormData(form);
+    data.set('page', document.referrer ? new URL(document.referrer).pathname : location.pathname);
+    try {
+      if (!form.action.startsWith('https://script.google.com/')) throw new Error('Form endpoint not set');
+      // Apps Script answers through a redirect without CORS headers, so the response can't be read.
+      await fetch(form.action, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(data as any) });
+      const cal = new URL(form.dataset.calendly!);
+      cal.searchParams.set('name', String(data.get('name') || ''));
+      cal.searchParams.set('email', String(data.get('email') || ''));
+      status.textContent = 'Thanks. Opening our calendar so you can pick a time...';
+      button.textContent = 'Opening calendar...';
+      window.location.href = cal.toString();
+    } catch {
+      status.classList.add('error');
+      status.textContent = 'Your answers were not saved. Check your connection and try again, or WhatsApp us on +91 90402 20342.';
+      button.disabled = false;
+      button.textContent = 'Continue to pick a time';
+    }
+  });
+</script>

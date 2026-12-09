@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import ConsultForm from '../components/ConsultForm.astro';
-import { contact } from '../data/site';
 const steps = [
   ['Tell us what to track', 'Share your industry and the numbers you care about.'],
   ['We design your dashboard', 'Our team picks the right KPIs for your business and sets up a sample dashboard.'],
@@ -20,7 +19,7 @@ const steps = [
       </div>
       <div class="tool">
         <h2 class="h3 mb-m">Request your dashboard</h2>
-        <ConsultForm id="kpi-form" kind="kpi" endpoint={contact.kpiFormspree} />
+        <ConsultForm id="kpi-form" kind="kpi" />
       </div>
     </div>
   </section>

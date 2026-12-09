@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import CtaBlock from '../components/CtaBlock.astro';
-import { contact } from '../data/site';
 const plans = [
   { name: 'Launch', for: 'For new and small businesses', price: '₹20,000', monthly: '₹2,000', features: ['Modern website, up to 5 pages', 'Logo and brand colours', 'Mobile-friendly design', 'Contact form', 'Domain and hosting support', 'WhatsApp and email support'] },
   { name: 'Scale', for: 'For growing businesses', price: '₹35,000', monthly: '₹3,000', featured: true, features: ['Everything in Launch', 'Up to 8 pages', 'Premium branding', 'Blog or CMS setup', 'SEO optimisation', 'Analytics dashboard', 'Priority support'] },
@@ -44,7 +43,7 @@ const faqs = [
             <div class="price">{p.price} <small>one-time</small></div>
             <p class="monthly">+ {p.monthly} / month for care and hosting support</p>
             <ul>{p.features.map((f) => <li>{f}</li>)}</ul>
-            <a class={`btn ${p.featured ? 'btn-primary' : 'btn-ghost'}`} href={contact.calendly} target="_blank" rel="noopener">Choose {p.name}</a>
+            <a class={`btn ${p.featured ? 'btn-primary' : 'btn-ghost'}`} href={`/book-a-call?plan=${p.name}`}>Choose {p.name}</a>
           </div>
         ))}
       </div>
@@ -56,7 +55,7 @@ const faqs = [
         <div>
           <p class="price">From ₹1,00,000</p>
           <p style="color:#aab4c2">Quoted per project. USD pricing for international clients.</p>
-          <a class="btn btn-primary mt-s" href={contact.calendly} target="_blank" rel="noopener">Get a quote</a>
+          <a class="btn btn-primary mt-s" href="/book-a-call">Get a quote</a>
         </div>
       </div>
       <h2 class="h3 mt-l">Included in every plan</h2>

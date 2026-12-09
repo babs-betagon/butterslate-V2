@@ -7,8 +7,9 @@ export const contact = {
   calendly: 'https://calendly.com/hello-butterslate/30min',
   location: 'Bengaluru, India',
   hours: ['Monday to Friday, 9 am to 6 pm IST', 'Saturday, 10 am to 4 pm IST'],
-  formspree: 'https://formspree.io/f/xldbjodk',
-  kpiFormspree: 'https://formspree.io/f/xblgwrpb',
+  // Google Apps Script web app that writes form submissions to the "Butterslate Website Leads" sheet.
+  // See google-apps-script/Code.gs.
+  formEndpoint: 'APPS_SCRIPT_URL',
   socials: [
     { label: 'LinkedIn', href: 'https://linkedin.com/company/butterslate' },
     { label: 'Instagram', href: 'https://instagram.com/butterslate' },
