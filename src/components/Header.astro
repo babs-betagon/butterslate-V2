@@ -17,11 +17,8 @@ const links = [
       <img src="/logo.png" alt="" width="34" height="34" />
       <span class="wordmark">butterslate</span>
     </a>
-    <nav class="top-links" aria-label="Quick links">
-      {links.slice(1, 6).map((l) => <a href={l.href} aria-current={Astro.url.pathname.startsWith(l.href) ? 'page' : undefined}>{l.label}</a>)}
-    </nav>
     <div class="header-actions">
-      <a class="btn btn-primary header-cta" href="/book-a-call">Book a call</a>
+      <a class="btn btn-primary header-cta" href="/book-a-call">Let’s talk</a>
       <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
         <span class="inner"><span></span><span></span><span></span></span>
       </button>
@@ -36,7 +33,7 @@ const links = [
       </ul>
     </nav>
     <div class="menu-side">
-      <div class="duo"><img src={img('siteManager', 800, 600)} alt="" loading="lazy" /></div>
+      <img src={img('siteManager', 800, 600)} alt="" loading="lazy" />
       <ul>
         <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
         <li><a href={contact.phoneHref}>{contact.phone}</a></li>

@@ -1,5 +1,4 @@
 ---
-import PageDeco from '../components/PageDeco.astro';
 import { img } from '../data/site';
 import Base from '../layouts/Base.astro';
 import CtaBlock from '../components/CtaBlock.astro';
@@ -12,12 +11,11 @@ const values = [
 ---
 <Base title="About" description="Butterslate is a hybrid technology studio that builds software, websites and automation for physical businesses. Founded by Subham Mohanty.">
   <section class="page-hero">
-    <PageDeco />
     <div class="wrap">
       <h1 class="display" data-split>We build the digital backbone for real-world businesses</h1>
       <p class="lede">Butterslate is a hybrid studio of engineers, designers and marketers. We help businesses that run on sites, shop floors and outlets put their operations on software they can trust.</p>
     </div>
-    <div class="wrap"><div class="img-reveal page-hero-media duo"><img src={img('meeting', 2000)} alt="Team working together around a table" /></div></div>
+    <div class="wrap"><div class="img-reveal page-hero-media"><img src={img('meeting', 2000)} alt="Team working together around a table" /></div></div>
   </section>
   <section class="section-tight">
     <div class="wrap split">

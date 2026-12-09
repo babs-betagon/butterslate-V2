@@ -1,17 +1,15 @@
 ---
-import PageDeco from '../../components/PageDeco.astro';
 import Base from '../../layouts/Base.astro';
 import CtaBlock from '../../components/CtaBlock.astro';
 import { pillars, services, process, img } from '../../data/site';
 ---
 <Base title="Services" description="ERP and CRM development, custom software, websites, apps, automation, AI, branding and marketing for growing businesses. Everything digital, from one team.">
   <section class="page-hero">
-    <PageDeco />
     <div class="wrap">
       <h1 class="display" data-split>Everything digital your business needs, from one team</h1>
       <p class="lede">From the software that runs your operations to the website and marketing that bring in customers. Pick one service or let us build the whole system.</p>
     </div>
-    <div class="wrap"><div class="img-reveal page-hero-media duo"><img src={img('inspectors', 2000)} alt="Engineers inspecting a site together" /></div></div>
+    <div class="wrap"><div class="img-reveal page-hero-media"><img src={img('inspectors', 2000)} alt="Engineers inspecting a site together" /></div></div>
   </section>
   <section class="section-tight" style="padding-top:0">
     <div class="wrap pillars paper">

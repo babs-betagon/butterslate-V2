@@ -20,7 +20,7 @@ const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', 'https:/
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <meta name="theme-color" content="#046a38" />
+    <meta name="theme-color" content="#1c2533" />
     <meta name="author" content="Butterslate Labs" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={fullTitle} />
@@ -32,7 +32,9 @@ const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', 'https:/
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
     <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500,600&display=swap" />
     <script is:inline>
       (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PS8HLQRV');
     </script>
