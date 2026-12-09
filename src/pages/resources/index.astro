@@ -34,7 +34,7 @@ import Base from '../../layouts/Base.astro';
             <div class="field"><label for="roi-cost">Project cost (₹)</label><input id="roi-cost" type="number" min="0" step="5000" value="150000" /></div>
           </form>
           <div class="tool-out" aria-live="polite">
-            <div class="muted" style="color:#aab4c2">Saved every month</div>
+            <div class="muted" style="color:var(--muted-dark)">Saved every month</div>
             <div class="big" id="roi-saved">₹0</div>
             <dl>
               <dt>Hours freed up per month</dt><dd id="roi-hrs">0</dd>
@@ -61,7 +61,7 @@ import Base from '../../layouts/Base.astro';
             <div class="field"><label for="m-fix">Minutes to fix each mistake</label><input id="m-fix" type="number" min="0" value="30" /></div>
           </form>
           <div class="tool-out" aria-live="polite">
-            <div style="color:#aab4c2">Hours spent per month</div>
+            <div style="color:var(--muted-dark)">Hours spent per month</div>
             <div class="big" id="m-total">0</div>
             <dl>
               <dt>Doing the task</dt><dd id="m-doing">0 h</dd>
@@ -99,7 +99,7 @@ import Base from '../../layouts/Base.astro';
             </div>
           </form>
           <div class="tool-out" aria-live="polite">
-            <div style="color:#aab4c2">Estimated budget</div>
+            <div style="color:var(--muted-dark)">Estimated budget</div>
             <div class="big" id="mvp-range">-</div>
             <dl>
               <dt>Approximate in USD</dt><dd id="mvp-usd">-</dd>
