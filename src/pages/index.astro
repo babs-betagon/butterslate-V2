@@ -1,0 +1,157 @@
+---
+import Base from '../layouts/Base.astro';
+import Schematic from '../components/Schematic.astro';
+import CtaBlock from '../components/CtaBlock.astro';
+import { contact, pillars, services, solutions, testimonials, process } from '../data/site';
+const industries = solutions.filter((s) => s.group === 'industries');
+---
+<Base
+  title="Butterslate | Software, websites and automation for physical businesses"
+  description="Butterslate builds ERPs, CRMs, websites, apps and automations for construction, EPC, solar, manufacturing and retail businesses. One team, one system for your whole business."
+>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 class="display">Software that runs the business on the ground.</h1>
+        <p class="lede">
+          Butterslate designs and builds the digital side of physical businesses: ERPs, CRMs, websites, apps and automations,
+          all from one team. Your sites, stores, stock, sales and accounts finally live in one system.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href={contact.calendly} target="_blank" rel="noopener">Book a discovery call</a>
+          <a class="btn btn-ghost" href="#what-we-build">See what we build</a>
+        </div>
+        <p class="hero-note">Working with businesses across India and abroad. Most projects go live in 4 to 12 weeks.</p>
+      </div>
+      <div>
+        <Schematic />
+      </div>
+    </div>
+  </section>
+
+  <div class="builtfor">
+    <div class="wrap builtfor-inner">
+      <span>Built for</span>
+      {industries.map((s) => <a href={`/solutions/${s.slug}`}>{s.name}</a>)}
+      <a href="/solutions">and growing teams</a>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="split-head">
+        <h2 class="h2">Your business is scaling. Your systems aren’t.</h2>
+        <p class="lede">As you grow, the cracks show up in the same places. Hiring more people rarely fixes them.</p>
+      </div>
+      <ul class="problems">
+        <li>
+          <h3 class="h3">Everything depends on a few people</h3>
+          <p>Your best employees carry the business in their heads and on WhatsApp. When one is on leave, work stops.</p>
+        </li>
+        <li>
+          <h3 class="h3">You can’t see what’s happening</h3>
+          <p>Projects stall, stock runs out and deadlines slip, and you find out last. Every answer needs a phone call.</p>
+        </li>
+        <li>
+          <h3 class="h3">Manual work eats the day</h3>
+          <p>Registers, spreadsheets, copy-paste and follow-ups take hours that should go to customers and growth.</p>
+        </li>
+        <li>
+          <h3 class="h3">Leads go cold</h3>
+          <p>Enquiries from ads, calls and walk-ins are scattered, so nobody follows up on time and good customers drift away.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="wrap bios">
+      <div>
+        <div class="bios-word" aria-hidden="true">BIOS</div>
+        <p class="bios-expand">Business Integrated Operating System</p>
+      </div>
+      <div>
+        <h2 class="h2">Run the company on systems, not on memory.</h2>
+        <p class="lede mt-s">
+          A computer’s BIOS is the layer that makes everything else work. We build the same thing for your business:
+          one connected system for sales, operations, people and money, designed around how you already work.
+        </p>
+        <p class="lede">Every task is tracked, every approval has a trail and every number is live, so the business keeps running whoever is in the office.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="what-we-build">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="h2">One team for everything digital</h2>
+        <p class="lede">We are a hybrid studio: software engineers, designers and marketers under one roof. So the system that runs your operations and the engine that brings in customers are built together and talk to each other.</p>
+      </div>
+      <div class="pillars paper">
+        {pillars.map((p) => (
+          <div class="pillar">
+            <div>
+              <h3>{p.name}</h3>
+              <p class="muted">{p.text}</p>
+            </div>
+            <ul class="pillar-list">
+              {services.filter((s) => s.pillar === p.id).map((s) => (
+                <li><a href={`/services/${s.slug}`}><strong>{s.name}</strong><span>{s.summary}</span></a></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="h2">How a project runs</h2>
+        <p class="lede">The same five steps on every project, whether it is a website or a company-wide ERP.</p>
+      </div>
+      <ol class="steps">
+        {process.map((p) => <li><h3 class="h3">{p.title}</h3><p>{p.text}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="h2">What clients say</h2>
+      </div>
+      <div class="quotes">
+        {testimonials.map((t) => (
+          <figure class="quote">
+            <blockquote>{t.quote}</blockquote>
+            <figcaption><strong>{t.name}</strong><span>{t.role}</span></figcaption>
+          </figure>
+        ))}
+      </div>
+      <div class="facts">
+        <div><strong>10+</strong>projects delivered</div>
+        <div><strong>3 to 5</strong>new clients a month, so every project gets senior attention</div>
+        <div><strong>6+ years</strong>of founder experience in sales and business analysis</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight alt">
+    <div class="wrap split" style="align-items:center">
+      <div>
+        <h2 class="h2">Clear pricing, from first website to full ERP</h2>
+      </div>
+      <div>
+        <p class="lede">Website plans start at ₹20,000. Business systems are scoped on a call and priced per project, with a fixed quote before work begins.</p>
+        <div class="btn-row mt-s">
+          <a class="btn btn-ghost" href="/pricing">See pricing</a>
+          <a class="btn btn-ghost" href="/kpi-dashboard">Get a free KPI dashboard</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBlock />
+</Base>

@@ -1,0 +1,55 @@
+---
+// Left nodes feed the core from the left edge, right nodes from the right edge.
+const left = [
+  { label: 'Website', y: 40, x: 160, entry: 228 },
+  { label: 'Sales & CRM', y: 150, x: 172, entry: 250 },
+  { label: 'WhatsApp', y: 290, x: 172, entry: 272 },
+  { label: 'People & payroll', y: 410, x: 160, entry: 294 },
+];
+const right = [
+  { label: 'Sites & projects', y: 40, x: 400, entry: 228 },
+  { label: 'Stores & stock', y: 150, x: 388, entry: 250 },
+  { label: 'Purchase', y: 290, x: 388, entry: 272 },
+  { label: 'Accounts & GST', y: 410, x: 400, entry: 294 },
+];
+const H = 48;
+const W = 142;
+const leftPaths = left.map((n) => `M${W + 8} ${n.y + H / 2} H${n.x} V${n.entry} H200`);
+const rightPaths = right.map((n) => `M${560 - W - 8} ${n.y + H / 2} H${n.x} V${n.entry} H360`);
+const all = [...leftPaths, ...rightPaths, 'M280 310 V392'];
+const order = [0, 4, 1, 5, 2, 6, 3, 7, 8];
+---
+<svg class="schematic" viewBox="0 0 560 470" role="img" aria-labelledby="schematic-title">
+  <title id="schematic-title">Diagram: your website, sales, WhatsApp, people, sites, stores, purchase and accounts all connected to one Butterslate system, feeding a single owner dashboard.</title>
+  <g>
+    {all.map((d, i) => <path class="wire" d={d} pathLength="100" style={`animation-delay:${order.indexOf(i) * 90}ms`} />)}
+    {all.map((d, i) => <path class="pulse" d={d} pathLength="100" style={`animation-delay:${1400 + order.indexOf(i) * 380}ms`} />)}
+  </g>
+  {left.map((n, i) => (
+    <g class="node">
+      <rect x="8" y={n.y} width={W} height={H} rx="6" />
+      <rect class="tab" x="8" y={n.y} width="6" height={H} style={`animation-delay:${700 + i * 120}ms`} />
+      <text x="26" y={n.y + 29}>{n.label}</text>
+    </g>
+  ))}
+  {right.map((n, i) => (
+    <g class="node">
+      <rect x={560 - W - 8} y={n.y} width={W} height={H} rx="6" />
+      <rect class="tab" x={560 - W - 8} y={n.y} width="6" height={H} style={`animation-delay:${760 + i * 120}ms`} />
+      <text x={560 - W + 10} y={n.y + 29}>{n.label}</text>
+    </g>
+  ))}
+  <g class="core">
+    <rect x="200" y="208" width="160" height="102" rx="10" />
+    <circle class="core-dot" cx="222" cy="236" r="6" />
+    <text class="core-title" x="236" y="243">Your BIOS</text>
+    <text class="core-sub" x="216" y="270">one system for the</text>
+    <text class="core-sub" x="216" y="287">whole business</text>
+  </g>
+  <g class="node">
+    <rect x="196" y="392" width="168" height={H + 8} rx="6" />
+    <rect class="tab" x="196" y="392" width="6" height={H + 8} style="animation-delay:1250ms" />
+    <text x="214" y="416">Owner dashboard</text>
+    <text x="214" y="434" style="font-size:12px;font-weight:500;fill:#536072">on your phone, live</text>
+  </g>
+</svg>

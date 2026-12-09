@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+interface Props { title: string; description: string; updated: string }
+const { title, description, updated } = Astro.props;
+---
+<Base title={title} description={description}>
+  <section class="page-hero">
+    <div class="wrap">
+      <h1 class="display" style="font-size:clamp(2.2rem,4.4vw,3.4rem)">{title}</h1>
+      <p class="muted">Last updated {updated}</p>
+    </div>
+  </section>
+  <section class="section-tight" style="padding-top:0">
+    <div class="wrap prose"><slot /></div>
+  </section>
+</Base>

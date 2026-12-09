@@ -1,0 +1,63 @@
+---
+import { contact, services, solutions } from '../data/site';
+const year = new Date().getFullYear();
+const topServices = ['erp-development', 'crm-development', 'custom-software', 'web-development', 'ai-automation', 'digital-marketing'];
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="Butterslate home">
+          <img src="/logo.png" alt="" width="34" height="34" />
+          <span class="wordmark">butterslate</span>
+        </a>
+        <p>Software, websites and automation for businesses that run on the ground. Built in India, for clients everywhere.</p>
+      </div>
+      <div>
+        <h3>Services</h3>
+        <ul>
+          {topServices.map((slug) => {
+            const s = services.find((x) => x.slug === slug)!;
+            return <li><a href={`/services/${s.slug}`}>{s.name}</a></li>;
+          })}
+          <li><a href="/services">All services</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Solutions</h3>
+        <ul>
+          {solutions.filter((s) => s.group === 'industries').map((s) => <li><a href={`/solutions/${s.slug}`}>{s.name}</a></li>)}
+          <li><a href="/solutions">All solutions</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Company</h3>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/work">Work</a></li>
+          <li><a href="/pricing">Pricing</a></li>
+          <li><a href="/resources">Resources</a></li>
+          <li><a href="/kpi-dashboard">Free KPI dashboard</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Talk to us</h3>
+        <ul>
+          <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
+          <li><a href={contact.phoneHref}>{contact.phone}</a></li>
+          <li><a href={contact.whatsapp} target="_blank" rel="noopener">WhatsApp</a></li>
+          {contact.socials.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.label}</a></li>)}
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© {year} Butterslate Labs Pvt Ltd. Built with care in India.</span>
+      <nav aria-label="Legal">
+        <a href="/privacy-policy">Privacy policy</a>
+        <a href="/terms-of-service">Terms of service</a>
+        <a href="/cancellation-refund-policy">Cancellation and refunds</a>
+      </nav>
+    </div>
+  </div>
+</footer>

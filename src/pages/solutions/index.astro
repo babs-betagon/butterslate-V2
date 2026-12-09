@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import CtaBlock from '../../components/CtaBlock.astro';
+import { solutions } from '../../data/site';
+const groups = [
+  { id: 'industries', title: 'Physical and operation-heavy businesses', text: 'Where most of the work happens on sites, shop floors and outlets, and the paperwork piles up in between.' },
+  { id: 'teams', title: 'Founders and growing teams', text: 'For people building something new, or growing faster than their tools.' },
+];
+---
+<Base title="Solutions" description="Digital systems for construction, EPC and MEP, solar, manufacturing and retail chains, plus founders, startups, small businesses, D2C brands and agencies.">
+  <section class="page-hero">
+    <div class="wrap">
+      <h1 class="display">Built around how your industry works</h1>
+      <p class="lede">Every industry has its own paperwork, its own approvals and its own way of losing money. We start there.</p>
+    </div>
+  </section>
+  {groups.map((g, i) => (
+    <section class={`section-tight ${i % 2 ? 'alt' : ''}`}>
+      <div class="wrap">
+        <div class="section-head" style="margin-bottom:32px">
+          <h2 class="h2">{g.title}</h2>
+          <p class="lede mt-s">{g.text}</p>
+        </div>
+        <ul class="index-list">
+          {solutions.filter((s) => s.group === g.id).map((s) => (
+            <li><a href={`/solutions/${s.slug}`}><strong>{s.name}</strong><span>{s.summary}</span><em>Explore</em></a></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))}
+  <CtaBlock title="Don’t see your industry? We probably still fit." text="If your business has people, paperwork and processes, we can map it and build the system. Tell us how you work." />
+</Base>

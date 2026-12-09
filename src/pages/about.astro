@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBlock from '../components/CtaBlock.astro';
+const values = [
+  ['Excellence', 'We hold every project to the standard we would want for our own business.'],
+  ['Collaboration', 'We work closely with you and your team. The people who will use the system help design it.'],
+  ['Innovation', 'We use modern technology and AI where it genuinely helps, never for show.'],
+  ['Integrity', 'Fixed quotes, honest timelines and straight answers, even when the answer is “you don’t need this”.'],
+];
+---
+<Base title="About" description="Butterslate is a hybrid technology studio that builds software, websites and automation for physical businesses. Founded by Subham Mohanty.">
+  <section class="page-hero">
+    <div class="wrap">
+      <h1 class="display">We build the digital backbone for real-world businesses</h1>
+      <p class="lede">Butterslate is a hybrid studio of engineers, designers and marketers. We help businesses that run on sites, shop floors and outlets put their operations on software they can trust.</p>
+    </div>
+  </section>
+  <section class="section-tight">
+    <div class="wrap split">
+      <div class="split-head">
+        <h2 class="h2">Why Butterslate exists</h2>
+        <p class="muted mt-s">From the founder, Subham Mohanty</p>
+      </div>
+      <div class="prose" style="font-size:1.1rem">
+        <p>It started with a simple frustration. I kept watching good businesses get stuck: ideas lost in planning loops, work delayed by development backlogs, and owners who could only find out what was happening by picking up the phone.</p>
+        <p>I spent more than six years in sales across B2B and B2C, selling everything from POS billing machines to EdTech platforms, higher-education programs, online presence for universities and SaaS. Later I worked as a business analyst. Across all of it, I saw the same thing: the businesses that grew were the ones that ran on systems, not on a few overworked people.</p>
+        <p>Most traditional businesses can’t get those systems. Big software is too rigid and too expensive. Freelancers build a piece and disappear. So we built Butterslate to be the one team that understands the business first, then designs, builds and supports everything digital it needs.</p>
+        <p>We call the result a BIOS, a Business Integrated Operating System. Your company keeps running on tracked, connected systems, whoever happens to be in the office.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section dark">
+    <div class="wrap split">
+      <div>
+        <h2 class="h3" style="color:var(--butter)">Our mission</h2>
+        <p class="lede mt-s" style="color:var(--paper)">To give every operation-heavy business the software, automation and digital presence that used to be available only to large enterprises.</p>
+      </div>
+      <div>
+        <h2 class="h3" style="color:var(--butter)">Our vision</h2>
+        <p class="lede mt-s" style="color:var(--paper)">To be the most trusted technology partner for businesses going digital, known for understanding the business first and for the measurable difference we make.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><h2 class="h2">What we stand for</h2></div>
+      <div class="detail-grid">{values.map(([t, d]) => <div class="detail-item"><h3 class="h3">{t}</h3><p>{d}</p></div>)}</div>
+      <div class="facts">
+        <div><strong>10+</strong>projects delivered</div>
+        <div><strong>3 to 5</strong>clients taken on each month</div>
+        <div><strong>India</strong>based, working with clients worldwide</div>
+      </div>
+    </div>
+  </section>
+  <CtaBlock />
+</Base>

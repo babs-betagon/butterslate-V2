@@ -1,0 +1,62 @@
+---
+import Base from '../../layouts/Base.astro';
+import CtaBlock from '../../components/CtaBlock.astro';
+import { contact, pillars, services, solutions, process } from '../../data/site';
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug }, props: { service: s } }));
+}
+const { service } = Astro.props;
+const pillar = pillars.find((p) => p.id === service.pillar)!;
+const related = services.filter((s) => s.pillar === service.pillar && s.slug !== service.slug);
+const fits = solutions.filter((s) => service.goodFor.includes(s.slug));
+---
+<Base title={service.name} description={`${service.summary} ${service.headline}. Butterslate builds it for your business.`}>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="crumbs"><a href="/services">Services</a> / <a href={`/services#${pillar.id}`}>{pillar.name}</a></p>
+      <h1 class="display">{service.headline}</h1>
+      <p class="lede">{service.summary}</p>
+      <div class="btn-row mt-m">
+        <a class="btn btn-primary" href={contact.calendly} target="_blank" rel="noopener">Book a discovery call</a>
+        <a class="btn btn-ghost" href="/pricing">See pricing</a>
+      </div>
+    </div>
+  </section>
+  <section class="section-tight">
+    <div class="wrap split">
+      <div class="split-head">
+        <h2 class="h2">{service.name}</h2>
+      </div>
+      <div>
+        <p class="lede" style="color:var(--ink)">{service.intro}</p>
+        <h3 class="h3 mt-m">What you get</h3>
+        <ul class="checks mt-s">{service.outcomes.map((o) => <li>{o}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="wrap">
+      <div class="section-head"><h2 class="h2">What we build</h2></div>
+      <div class="detail-grid">
+        {service.includes.map((i) => <div class="detail-item"><h3 class="h3">{i.title}</h3><p>{i.text}</p></div>)}
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><h2 class="h2">How it runs</h2></div>
+      <ol class="steps">{process.map((p) => <li><h3 class="h3">{p.title}</h3><p>{p.text}</p></li>)}</ol>
+      <div class="split mt-l" style="padding-top:48px;border-top:1px solid var(--line)">
+        <div>
+          <h2 class="h3">Popular with</h2>
+          <ul class="chips mt-s">{fits.map((f) => <li><a href={`/solutions/${f.slug}`}>{f.name}</a></li>)}</ul>
+        </div>
+        <div>
+          <h2 class="h3">Related services</h2>
+          <ul class="chips mt-s">{related.map((r) => <li><a href={`/services/${r.slug}`}>{r.name}</a></li>)}</ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <CtaBlock title={`Let’s talk about your ${service.name.toLowerCase()} project`} />
+</Base>

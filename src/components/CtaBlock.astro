@@ -1,0 +1,30 @@
+---
+import { contact } from '../data/site';
+import ConsultForm from './ConsultForm.astro';
+interface Props { title?: string; text?: string; id?: string }
+const {
+  title = 'Tell us how your business runs. We will show you what to build first.',
+  text = 'A 30-minute discovery call with our team. No pitch deck, just a clear look at where software will save you the most time and money.',
+  id = 'cta-form',
+} = Astro.props;
+---
+<section class="section dark" id="contact-cta">
+  <div class="wrap cta-grid">
+    <div>
+      <h2 class="h2">{title}</h2>
+      <p class="lede">{text}</p>
+      <div class="btn-row mt-m">
+        <a class="btn btn-primary" href={contact.calendly} target="_blank" rel="noopener">Book a discovery call</a>
+        <a class="btn btn-ghost" href={contact.whatsapp} target="_blank" rel="noopener">WhatsApp us</a>
+      </div>
+      <ul class="contact-lines">
+        <li><span>Email</span><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
+        <li><span>Phone</span><a href={contact.phoneHref}>{contact.phone}</a></li>
+        <li><span>Office</span>{contact.location}, working with clients across India and abroad</li>
+      </ul>
+    </div>
+    <div>
+      <ConsultForm id={id} />
+    </div>
+  </div>
+</section>

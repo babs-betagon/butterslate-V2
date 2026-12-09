@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import ConsultForm from '../components/ConsultForm.astro';
+import { contact } from '../data/site';
+const faqs = [
+  ['How soon can you start?', 'Usually within one to two weeks of signing, depending on the size of the project and our current workload.'],
+  ['What do you need from me for a quote?', 'A short call about how your business runs, what you want to change, your timeline and your budget range. We send a fixed quote after that.'],
+  ['How long does a project take?', 'A business website takes about 2 to 6 weeks. CRMs, ERPs and apps usually take 6 weeks to 4 months, delivered in phases so you start using parts of it early.'],
+  ['Do you provide ongoing maintenance?', 'Yes. Every project can include a care plan with updates, security patches, monitoring, backups and support.'],
+  ['Do you work with international clients?', 'Yes. We work across time zones and can quote and invoice in US dollars.'],
+];
+---
+<Base title="Contact" description="Talk to Butterslate about your website, ERP, CRM, app or automation project. Book a discovery call, WhatsApp us or send an enquiry.">
+  <section class="page-hero">
+    <div class="wrap">
+      <h1 class="display">Let’s talk about your business</h1>
+      <p class="lede">Book a 30-minute call, send us a message or ping us on WhatsApp. You will hear back within one working day.</p>
+      <div class="btn-row mt-m">
+        <a class="btn btn-primary" href={contact.calendly} target="_blank" rel="noopener">Book a discovery call</a>
+        <a class="btn btn-ghost" href={contact.whatsapp} target="_blank" rel="noopener">WhatsApp us</a>
+      </div>
+    </div>
+  </section>
+  <section class="section-tight" style="padding-top:0">
+    <div class="wrap cta-grid">
+      <div>
+        <h2 class="h3 mb-m">Send an enquiry</h2>
+        <ConsultForm id="contact-form" kind="contact" />
+      </div>
+      <div>
+        <dl class="detail-grid" style="grid-template-columns:1fr">
+          <div class="detail-item"><dt class="h3">Email</dt><dd style="margin:6px 0 0"><a class="textlink" href={`mailto:${contact.email}`}>{contact.email}</a><br /><span class="muted">For existing clients: <a href={`mailto:${contact.supportEmail}`}>{contact.supportEmail}</a></span></dd></div>
+          <div class="detail-item"><dt class="h3">Phone and WhatsApp</dt><dd style="margin:6px 0 0"><a class="textlink" href={contact.phoneHref}>{contact.phone}</a></dd></div>
+          <div class="detail-item"><dt class="h3">Office</dt><dd style="margin:6px 0 0">{contact.location}</dd></div>
+          <div class="detail-item"><dt class="h3">Working hours</dt><dd style="margin:6px 0 0">{contact.hours.map((h) => <span style="display:block">{h}</span>)}</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="wrap split">
+      <div class="split-head"><h2 class="h2">Common questions</h2></div>
+      <div class="faq">{faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+    </div>
+  </section>
+</Base>

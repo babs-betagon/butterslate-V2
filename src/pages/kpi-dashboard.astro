@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import ConsultForm from '../components/ConsultForm.astro';
+import { contact } from '../data/site';
+const steps = [
+  ['Tell us what to track', 'Share your industry and the numbers you care about.'],
+  ['We design your dashboard', 'Our team picks the right KPIs for your business and sets up a sample dashboard.'],
+  ['Walk through it together', 'On a short call we show you the dashboard and how to connect your real data.'],
+];
+---
+<Base title="Free KPI dashboard" description="Get a free KPI dashboard designed for your business: sales, leads, operations and finance numbers on one screen.">
+  <section class="page-hero">
+    <div class="wrap cta-grid">
+      <div>
+        <h1 class="display" style="font-size:clamp(2.4rem,5vw,4rem)">Get a free KPI dashboard for your business</h1>
+        <p class="lede">See your sales, leads, operations and cash on one screen. Tell us what you want to track and we will design a dashboard around it, free.</p>
+        <ol class="steps mt-l" style="grid-template-columns:1fr;gap:28px">
+          {steps.map(([t, d]) => <li style="padding:0 0 0 68px"><h2 class="h3">{t}</h2><p>{d}</p></li>)}
+        </ol>
+      </div>
+      <div class="tool">
+        <h2 class="h3 mb-m">Request your dashboard</h2>
+        <ConsultForm id="kpi-form" kind="kpi" endpoint={contact.kpiFormspree} />
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  @media (min-width: 961px) {
+    .steps li::before { position: absolute; left: 0; top: 0; margin: 0; }
+    .steps li::after { top: 48px; left: 21px; width: 2px; height: calc(100% - 20px); right: auto; }
+  }
+</style>

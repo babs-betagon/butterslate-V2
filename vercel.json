@@ -1,0 +1,25 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/portfolio", "destination": "/work", "permanent": true },
+    { "source": "/portfolio/:path*", "destination": "/work", "permanent": true },
+    { "source": "/case-studies", "destination": "/work", "permanent": true },
+    { "source": "/case-studies/:path*", "destination": "/work", "permanent": true },
+    { "source": "/blog/how-to-build-successful-mvp", "destination": "/resources/mvp-in-8-weeks", "permanent": true },
+    { "source": "/blog", "destination": "/resources#guides", "permanent": true },
+    { "source": "/blog/:path*", "destination": "/resources#guides", "permanent": true },
+    { "source": "/services/full-stack-development", "destination": "/services/web-development", "permanent": true },
+    { "source": "/services/maintenance-growth", "destination": "/services/maintenance-support", "permanent": true },
+    { "source": "/services/product-strategy", "destination": "/services/business-consulting", "permanent": true },
+    { "source": "/resources/roi-calculator", "destination": "/resources#roi", "permanent": true },
+    { "source": "/resources/automation-vs-manual", "destination": "/resources#manual", "permanent": true },
+    { "source": "/resources/mvp-cost-estimator", "destination": "/resources#mvp", "permanent": true },
+    { "source": "/resources/website-speed-tester", "destination": "/resources#speed", "permanent": true }
+  ],
+  "headers": [
+    { "source": "/_astro/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
+  ]
+}

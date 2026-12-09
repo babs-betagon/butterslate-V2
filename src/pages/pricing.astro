@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBlock from '../components/CtaBlock.astro';
+import { contact } from '../data/site';
+const plans = [
+  { name: 'Launch', for: 'For new and small businesses', price: '₹20,000', monthly: '₹2,000', features: ['Modern website, up to 5 pages', 'Logo and brand colours', 'Mobile-friendly design', 'Contact form', 'Domain and hosting support', 'WhatsApp and email support'] },
+  { name: 'Scale', for: 'For growing businesses', price: '₹35,000', monthly: '₹3,000', featured: true, features: ['Everything in Launch', 'Up to 8 pages', 'Premium branding', 'Blog or CMS setup', 'SEO optimisation', 'Analytics dashboard', 'Priority support'] },
+  { name: 'Dominate', for: 'For brands ready to automate', price: '₹60,000', monthly: '₹5,000', features: ['Everything in Scale', 'Funnels and landing pages', 'CRM and email integration', 'Marketing automation setup', 'Custom dashboard', 'Dedicated project manager'] },
+];
+const included = ['AI-assisted development', 'Full tech stack setup', 'Fast load times', 'Monthly updates and bug fixes', 'Infrastructure that scales'];
+const addons = [
+  ['SEO boost', '₹7,500 / month', 'Climb Google rankings'],
+  ['Online store setup', '₹12,000 one-time', 'Sell products online'],
+  ['Appointment booking', '₹8,000 one-time', '24/7 online booking'],
+  ['Lead manager setup', '₹6,000 one-time', 'Automatic lead tracking'],
+  ['Social media pro', '₹6,500 / month', '12 posts and 2 reels a month'],
+  ['WhatsApp automation', '₹5,000 one-time', 'Broadcasts and auto-replies on WhatsApp'],
+  ['Payment integration', '₹3,000 one-time', 'Easy online payments'],
+  ['Analytics dashboard', '₹2,500 / month', 'Track traffic and leads'],
+  ['Brand kit design', '₹9,000 one-time', 'Logo and brand assets'],
+];
+const faqs = [
+  ['What does the monthly fee cover?', 'Hosting support, updates, bug fixes, security patches and small content changes. You can cancel the monthly plan any time before the next billing cycle.'],
+  ['How are ERP, CRM and custom software priced?', 'Every business works differently, so we scope these on a discovery call and send a fixed quote with milestones before any work starts. Most business systems fall between ₹1 lakh and ₹5 lakh.'],
+  ['Do you work with clients outside India?', 'Yes. We work with clients worldwide and can quote and invoice in US dollars.'],
+  ['How do payments work?', 'Payments are processed securely through Razorpay. Projects are usually billed in milestones.'],
+];
+---
+<Base title="Pricing" description="Website plans from ₹20,000 with monthly care from ₹2,000. ERP, CRM and custom software quoted per project. Add-ons for SEO, WhatsApp automation, e-commerce and more.">
+  <section class="page-hero">
+    <div class="wrap">
+      <h1 class="display">Grow at your own pace</h1>
+      <p class="lede">Clear website plans to get you online, and fixed project quotes when you are ready for business systems. No hidden costs.</p>
+    </div>
+  </section>
+  <section class="section-tight" style="padding-top:0">
+    <div class="wrap">
+      <div class="plans">
+        {plans.map((p) => (
+          <div class={`plan ${p.featured ? 'featured' : ''}`}>
+            {p.featured && <span class="badge">Most popular</span>}
+            <h2>{p.name}</h2>
+            <p class="for">{p.for}</p>
+            <div class="price">{p.price} <small>one-time</small></div>
+            <p class="monthly">+ {p.monthly} / month for care and hosting support</p>
+            <ul>{p.features.map((f) => <li>{f}</li>)}</ul>
+            <a class={`btn ${p.featured ? 'btn-primary' : 'btn-ghost'}`} href={contact.calendly} target="_blank" rel="noopener">Choose {p.name}</a>
+          </div>
+        ))}
+      </div>
+      <div class="custom-plan">
+        <div>
+          <h2 class="h2" style="font-size:clamp(1.7rem,3vw,2.4rem)">Business systems</h2>
+          <p class="lede mt-s" style="color:#aab4c2">ERP, CRM, custom software, dashboards and automation built around your workflows. Scoped on a call, delivered against a fixed quote and milestones.</p>
+        </div>
+        <div>
+          <p class="price">From ₹1,00,000</p>
+          <p style="color:#aab4c2">Quoted per project. USD pricing for international clients.</p>
+          <a class="btn btn-primary mt-s" href={contact.calendly} target="_blank" rel="noopener">Get a quote</a>
+        </div>
+      </div>
+      <h2 class="h3 mt-l">Included in every plan</h2>
+      <ul class="checks mt-s" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 24px">{included.map((i) => <li>{i}</li>)}</ul>
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="wrap split">
+      <div class="split-head">
+        <h2 class="h2">Add-ons</h2>
+        <p class="lede">Add these to any plan whenever you need them.</p>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="table">
+          <thead><tr><th scope="col">Service</th><th scope="col">Price</th><th scope="col">What it does</th></tr></thead>
+          <tbody>{addons.map(([a, b, c]) => <tr><td>{a}</td><td>{b}</td><td class="muted">{c}</td></tr>)}</tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap split">
+      <div class="split-head"><h2 class="h2">Pricing questions</h2></div>
+      <div class="faq">{faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+    </div>
+  </section>
+  <CtaBlock title="Ready to launch, scale or dominate?" text="Book a free 30-minute discovery call. We will recommend the right plan, or tell you honestly if you don’t need one yet." />
+</Base>

@@ -1,0 +1,189 @@
+---
+import Base from '../../layouts/Base.astro';
+import { contact } from '../../data/site';
+---
+<Base title="Resources" description="Free tools for business owners: automation ROI calculator, manual task cost checker, MVP cost estimator, website speed check, and guides from Butterslate.">
+  <section class="page-hero">
+    <div class="wrap">
+      <h1 class="display">Free tools to size up your next move</h1>
+      <p class="lede">Quick calculators to see where software and automation would pay off, plus practical guides. Everything runs in your browser and nothing you type is stored.</p>
+      <ul class="chips mt-m">
+        <li><a href="#roi">Automation ROI calculator</a></li>
+        <li><a href="#manual">Manual task cost</a></li>
+        <li><a href="#mvp">MVP cost estimator</a></li>
+        <li><a href="#speed">Website speed check</a></li>
+        <li><a href="#guides">Guides</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section-tight" style="padding-top:0">
+    <div class="wrap">
+      <div class="tool" id="roi">
+        <h2 class="h2" style="font-size:clamp(1.6rem,2.6vw,2.2rem)">Automation ROI calculator</h2>
+        <p class="muted mt-s">See how quickly a system that removes manual work pays for itself.</p>
+        <div class="tool-grid">
+          <form class="form" data-tool="roi">
+            <div class="row">
+              <div class="field"><label for="roi-people">People doing manual work</label><input id="roi-people" type="number" min="1" value="5" /></div>
+              <div class="field"><label for="roi-hours">Hours each spends on it per week</label><input id="roi-hours" type="number" min="0" value="8" /></div>
+            </div>
+            <div class="row">
+              <div class="field"><label for="roi-salary">Monthly cost per person (₹)</label><input id="roi-salary" type="number" min="0" step="1000" value="30000" /></div>
+              <div class="field"><label for="roi-share">Share of that work automated (%)</label><input id="roi-share" type="number" min="0" max="100" value="60" /></div>
+            </div>
+            <div class="field"><label for="roi-cost">Project cost (₹)</label><input id="roi-cost" type="number" min="0" step="5000" value="150000" /></div>
+          </form>
+          <div class="tool-out" aria-live="polite">
+            <div class="muted" style="color:#aab4c2">Saved every month</div>
+            <div class="big" id="roi-saved">₹0</div>
+            <dl>
+              <dt>Hours freed up per month</dt><dd id="roi-hrs">0</dd>
+              <dt>Payback period</dt><dd id="roi-payback">-</dd>
+              <dt>Return in the first year</dt><dd id="roi-year">-</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+
+      <div class="tool" id="manual">
+        <h2 class="h2" style="font-size:clamp(1.6rem,2.6vw,2.2rem)">What does a manual task really cost?</h2>
+        <p class="muted mt-s">Pick one repetitive task, like entering orders, sending reminders or compiling a report.</p>
+        <div class="tool-grid">
+          <form class="form" data-tool="manual">
+            <div class="row">
+              <div class="field"><label for="m-times">Times it is done per day</label><input id="m-times" type="number" min="0" value="20" /></div>
+              <div class="field"><label for="m-mins">Minutes each time</label><input id="m-mins" type="number" min="0" value="6" /></div>
+            </div>
+            <div class="row">
+              <div class="field"><label for="m-days">Working days per month</label><input id="m-days" type="number" min="1" max="31" value="25" /></div>
+              <div class="field"><label for="m-err">Times it goes wrong (%)</label><input id="m-err" type="number" min="0" max="100" value="3" /></div>
+            </div>
+            <div class="field"><label for="m-fix">Minutes to fix each mistake</label><input id="m-fix" type="number" min="0" value="30" /></div>
+          </form>
+          <div class="tool-out" aria-live="polite">
+            <div style="color:#aab4c2">Hours spent per month</div>
+            <div class="big" id="m-total">0</div>
+            <dl>
+              <dt>Doing the task</dt><dd id="m-doing">0 h</dd>
+              <dt>Fixing mistakes</dt><dd id="m-fixing">0 h</dd>
+              <dt>Hours per year</dt><dd id="m-year">0 h</dd>
+            </dl>
+            <p class="mt-s" id="m-verdict" style="margin-bottom:0"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tool" id="mvp">
+        <h2 class="h2" style="font-size:clamp(1.6rem,2.6vw,2.2rem)">MVP cost estimator</h2>
+        <p class="muted mt-s">A rough budget range for a first version of your product. We confirm a fixed quote after a scoping call.</p>
+        <div class="tool-grid">
+          <form class="form" data-tool="mvp">
+            <div class="field"><label for="mvp-platform">Platform</label>
+              <select id="mvp-platform">
+                <option value="web">Web app</option>
+                <option value="mobile">Mobile app (iOS and Android)</option>
+                <option value="both">Web and mobile</option>
+              </select>
+            </div>
+            <div class="row">
+              <div class="field"><label for="mvp-features">Core features or screens</label><input id="mvp-features" type="number" min="1" max="40" value="6" /></div>
+              <div class="field"><label for="mvp-int">Integrations (payments, maps, WhatsApp...)</label><input id="mvp-int" type="number" min="0" max="10" value="2" /></div>
+            </div>
+            <div class="row">
+              <div class="field"><label for="mvp-design">Design</label>
+                <select id="mvp-design"><option value="std">Clean standard design</option><option value="custom">Fully custom design</option></select>
+              </div>
+              <div class="field"><label for="mvp-admin">Admin panel</label>
+                <select id="mvp-admin"><option value="yes">Yes</option><option value="no">No</option></select>
+              </div>
+            </div>
+          </form>
+          <div class="tool-out" aria-live="polite">
+            <div style="color:#aab4c2">Estimated budget</div>
+            <div class="big" id="mvp-range">-</div>
+            <dl>
+              <dt>Approximate in USD</dt><dd id="mvp-usd">-</dd>
+              <dt>Typical timeline</dt><dd id="mvp-time">-</dd>
+            </dl>
+            <a class="btn btn-primary mt-m" href={contact.calendly} target="_blank" rel="noopener">Get an exact quote</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="tool" id="speed">
+        <h2 class="h2" style="font-size:clamp(1.6rem,2.6vw,2.2rem)">Website speed check</h2>
+        <p class="muted mt-s">Slow sites lose visitors before the page even loads. Enter your website to run Google’s PageSpeed test in a new tab.</p>
+        <form class="form mt-m" id="speed-form" style="grid-template-columns:1fr auto;align-items:end">
+          <div class="field"><label for="speed-url">Website address</label><input id="speed-url" type="text" inputmode="url" placeholder="yourbusiness.com" required /></div>
+          <div><button class="btn btn-primary" type="submit">Run speed test</button></div>
+        </form>
+        <p class="muted mt-s" style="margin-bottom:0">Scored below 70 on mobile? <a class="textlink" href="/services/seo-growth">We can fix that.</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="guides">
+    <div class="wrap">
+      <div class="section-head"><h2 class="h2">Guides</h2></div>
+      <ul class="index-list">
+        <li><a href="/resources/mvp-in-8-weeks"><strong>How to build an MVP in 8 weeks</strong><span>A week-by-week plan to take an idea to a product real users can try.</span><em>Read</em></a></li>
+      </ul>
+    </div>
+  </section>
+</Base>
+<script>
+  const inr = (n: number) => '₹' + Math.round(n).toLocaleString('en-IN');
+  const num = (id: string) => Number((document.getElementById(id) as HTMLInputElement).value) || 0;
+  const set = (id: string, v: string) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+
+  function roi() {
+    const people = num('roi-people'), hours = num('roi-hours'), salary = num('roi-salary'), share = Math.min(num('roi-share'), 100) / 100, cost = num('roi-cost');
+    const hrsMonth = people * hours * 4.33 * share;
+    const hourly = salary / 208; // about 48 hours a week
+    const saved = hrsMonth * hourly;
+    set('roi-saved', inr(saved));
+    set('roi-hrs', Math.round(hrsMonth).toLocaleString('en-IN') + ' h');
+    set('roi-payback', saved > 0 ? (cost / saved).toFixed(1) + ' months' : '-');
+    set('roi-year', cost > 0 ? Math.round(((saved * 12 - cost) / cost) * 100) + '%' : '-');
+  }
+  function manual() {
+    const times = num('m-times'), mins = num('m-mins'), days = num('m-days'), err = num('m-err') / 100, fix = num('m-fix');
+    const doing = (times * mins * days) / 60;
+    const fixing = (times * days * err * fix) / 60;
+    const total = doing + fixing;
+    set('m-total', Math.round(total) + ' h');
+    set('m-doing', Math.round(doing) + ' h');
+    set('m-fixing', Math.round(fixing) + ' h');
+    set('m-year', Math.round(total * 12).toLocaleString('en-IN') + ' h');
+    set('m-verdict', total >= 20 ? 'Strong candidate for automation. That is more than half a working week every month.' : total >= 8 ? 'Worth automating, especially if several tasks like this add up.' : 'Probably fine to keep manual for now.');
+  }
+  function mvp() {
+    const platform = (document.getElementById('mvp-platform') as HTMLSelectElement).value;
+    const design = (document.getElementById('mvp-design') as HTMLSelectElement).value;
+    const admin = (document.getElementById('mvp-admin') as HTMLSelectElement).value;
+    const base = platform === 'web' ? 80000 : platform === 'mobile' ? 120000 : 180000;
+    const perFeature = platform === 'both' ? 22000 : 15000;
+    let total = base + num('mvp-features') * perFeature + num('mvp-int') * 12000;
+    if (design === 'custom') total += 40000;
+    if (admin === 'yes') total += 35000;
+    const low = Math.round((total * 0.85) / 5000) * 5000, high = Math.round((total * 1.2) / 5000) * 5000;
+    set('mvp-range', `${inr(low)} to ${inr(high)}`);
+    set('mvp-usd', `$${Math.round(low / 85 / 100) * 100} to $${Math.round(high / 85 / 100) * 100}`);
+    const weeks = Math.min(20, Math.round(4 + num('mvp-features') * 0.7 + (platform === 'both' ? 4 : 0)));
+    set('mvp-time', `${weeks} to ${weeks + 3} weeks`);
+  }
+  document.querySelectorAll<HTMLFormElement>('form[data-tool]').forEach((f) => {
+    const fn = { roi, manual, mvp }[f.dataset.tool as 'roi' | 'manual' | 'mvp'];
+    f.addEventListener('input', fn);
+    f.addEventListener('submit', (e) => e.preventDefault());
+    fn();
+  });
+  document.getElementById('speed-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    let url = (document.getElementById('speed-url') as HTMLInputElement).value.trim();
+    if (!url) return;
+    if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+    window.open('https://pagespeed.web.dev/analysis?url=' + encodeURIComponent(url), '_blank', 'noopener');
+  });
+</script>

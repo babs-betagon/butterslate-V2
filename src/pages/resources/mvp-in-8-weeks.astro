@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import CtaBlock from '../../components/CtaBlock.astro';
+const weeks = [
+  ['Weeks 1 and 2: Define your core value', 'Write down the problem your product solves and for whom. Pick the one feature that delivers the most value to those users. That feature is the foundation of your MVP.'],
+  ['Weeks 3 and 4: Design and wireframes', 'Create simple wireframes for only the essential user flows. Cut every feature that isn’t needed to deliver the core value.'],
+  ['Weeks 5 and 6: Development sprint', 'With a clear plan, development moves fast. Work in short sprints, review progress every few days and protect the scope.'],
+  ['Week 7: Testing', 'Test the full user journey. The feature set is small, so the core flow has to work flawlessly.'],
+  ['Week 8: Launch and gather feedback', 'Release to a small group of target users, set clear success metrics and collect feedback systematically.'],
+];
+---
+<Base title="How to build an MVP in 8 weeks" description="A week-by-week plan to build a minimum viable product that validates your business idea quickly.">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="crumbs"><a href="/resources">Resources</a> / Guides</p>
+      <h1 class="display">How to build an MVP in 8 weeks</h1>
+      <p class="lede">A minimum viable product lets you validate an idea without spending a year and your whole budget. Here is the plan we use with founders.</p>
+    </div>
+  </section>
+  <section class="section-tight" style="padding-top:0">
+    <div class="wrap">
+      <ol class="steps" style="grid-template-columns:1fr;gap:36px;max-width:760px">
+        {weeks.map(([t, d]) => <li style="padding:0 0 0 68px"><h2 class="h3">{t}</h2><p style="font-size:1.05rem">{d}</p></li>)}
+      </ol>
+      <p class="lede mt-l" style="max-width:62ch;color:var(--ink)">An MVP is not a half-built product. It is the core value, done well, with everything else saved for later iterations based on what real users tell you.</p>
+      <p class="mt-m"><a class="textlink" href="/resources#mvp">Estimate your MVP budget</a></p>
+    </div>
+  </section>
+  <CtaBlock title="Have an idea you want to test?" />
+</Base>
+<style>
+  .steps li::before { position: absolute; left: 0; top: 0; margin: 0; }
+  .steps li::after { top: 48px; left: 21px; width: 2px; height: calc(100% - 20px); right: auto; }
+</style>
