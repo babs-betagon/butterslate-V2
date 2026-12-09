@@ -267,7 +267,8 @@ h1, h2, h3, h4 { margin: 0; font-weight: 700; }
 .statement .sparkle.g { top: 34%; left: auto; right: 7%; width: 40px; height: 40px; }
 .expand { position: relative; height: 100vh; height: 100svh; display: grid; place-items: center; overflow: hidden; margin-top: clamp(60px, 8vw, 120px); }
 .expand-media { position: absolute; inset: 0; clip-path: inset(18% 24% round 300px); will-change: clip-path; }
-.expand-media img { transform-origin: center; filter: grayscale(1) contrast(1.1) brightness(.5); }
+.expand-media img { transform-origin: center; filter: grayscale(1) contrast(1.1) brightness(.55); }
+.expand-media::before { content: ""; position: absolute; inset: 0; background: rgba(2, 48, 25, .5); z-index: 1; pointer-events: none; }
 .expand-copy { position: relative; z-index: 2; color: var(--ivory); text-align: center; padding: 0 var(--pad); }
 .expand-copy p:first-child { font-weight: 850; font-variation-settings: 'wdth' 75; text-transform: uppercase; font-size: clamp(1.7rem, 4.2vw, 3.8rem); line-height: .95; margin: 0; }
 .expand-copy p:nth-child(2) { font-weight: 900; font-variation-settings: 'wdth' 75; text-transform: uppercase; font-size: clamp(2.8rem, 9vw, 8.4rem); line-height: .9; margin: .08em 0 0; color: var(--ivory); text-shadow: 3px 3px 0 var(--vermilion), 6px 6px 0 var(--vermilion), 9px 9px 0 var(--vermilion-2); }
