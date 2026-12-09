@@ -37,6 +37,7 @@ onScroll();
 const menuBtn = document.getElementById('menu-btn');
 const setMenu = (open: boolean) => {
   root.classList.toggle('menu-open', open);
+  if (open) header?.classList.remove('hide');
   menuBtn?.setAttribute('aria-expanded', String(open));
   menuBtn?.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   document.getElementById('menu')?.toggleAttribute('inert', !open);
