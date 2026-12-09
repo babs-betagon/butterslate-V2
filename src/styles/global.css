@@ -554,3 +554,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 500; }
 .dark .btn-primary, .btn-butter { background: var(--orchid); color: var(--navy); }
 .dark .btn-primary::before, .btn-butter::before { background: var(--butter); }
 .custom-plan .btn-primary { background: var(--navy); color: var(--paper); }
+
+/* Brand rule: "slate" in Butterslate is always orange */
+.bs-slate { color: var(--butter); }
+.footer-giant .bs-slate { color: var(--butter); }
