@@ -1,4 +1,5 @@
 ---
+import PageDeco from '../../components/PageDeco.astro';
 import Base from '../../layouts/Base.astro';
 import CtaBlock from '../../components/CtaBlock.astro';
 import { pillars, services, solutions, process, img, pillarPhoto } from '../../data/site';
@@ -12,6 +13,7 @@ const fits = solutions.filter((s) => service.goodFor.includes(s.slug));
 ---
 <Base title={service.name} description={`${service.summary} ${service.headline}. Butterslate builds it for your business.`}>
   <section class="page-hero">
+    <PageDeco />
     <div class="wrap">
       <p class="crumbs"><a href="/services">Services</a> / <a href={`/services#${pillar.id}`}>{pillar.name}</a></p>
       <h1 class="display" data-split>{service.headline}</h1>
@@ -21,7 +23,7 @@ const fits = solutions.filter((s) => service.goodFor.includes(s.slug));
         <a class="btn btn-ghost" href="/pricing">See pricing</a>
       </div>
       <div class="page-band">
-        <div class="img-reveal"><img src={img(pillarPhoto[service.pillar], 1600)} alt="" /></div>
+        <div class="img-reveal duo"><img src={img(pillarPhoto[service.pillar], 1600)} alt="" /></div>
         <div class="band-card" data-reveal>
           <h2 class="h3">What you get</h2>
           <ul class="checks">{service.outcomes.map((o) => <li>{o}</li>)}</ul>

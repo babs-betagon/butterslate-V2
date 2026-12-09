@@ -1,0 +1,10 @@
+---
+interface Props { class?: string; style?: string }
+const { class: cls = '', style } = Astro.props;
+---
+<svg class={`sparkle ${cls}`} style={style} viewBox="-50 -50 100 100" aria-hidden="true">
+  <g fill="currentColor">
+    <path d="M0 -50 L3 -3 L50 0 L3 3 L0 50 L-3 3 L-50 0 L-3 -3 Z" />
+    <path d="M0 -26 L2 -2 L26 0 L2 2 L0 26 L-2 2 L-26 0 L-2 -2 Z" transform="rotate(45)" />
+  </g>
+</svg>

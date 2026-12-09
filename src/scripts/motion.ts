@@ -107,7 +107,39 @@ if (!reduce) {
     gsap.fromTo(im, { scale: 1.2, yPercent: -6 }, { scale: 1.02, yPercent: 6, ease: 'none', scrollTrigger: { trigger: wrap, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
 
-  /* HOME: pinned horizontal hero */
+  /* HOME: poster hero intro + scroll parallax */
+  const poster = document.querySelector<HTMLElement>('.poster');
+  if (poster) {
+    const intro = gsap.timeline({ defaults: { ease: 'expo.out' } });
+    intro
+      .fromTo('.hp-orbits ellipse', { strokeDashoffset: 1, strokeDasharray: '1 1' }, { strokeDashoffset: 0, duration: 2.2, stagger: 0.15, ease: 'power2.inOut', clearProps: 'strokeDasharray,strokeDashoffset' }, 0)
+      .from('.hp-word', { y: 80, opacity: 0, duration: 1.4, stagger: 0.14 }, 0.15)
+      .from('.hp-depth', { attr: { transform: 'translate(0 0)' }, duration: 1.6, ease: 'expo.out' }, 0.55)
+      .from('.hp-orb', { scale: 0, rotate: -90, duration: 1.6, ease: 'elastic.out(1, 0.6)', stagger: 0.2 }, 0.6)
+      .from('.hp-spark', { scale: 0, opacity: 0, duration: 1, stagger: 0.12, ease: 'back.out(2)' }, 1)
+      .from('[data-poster-side] > *', { y: 30, opacity: 0, duration: 1.1, stagger: 0.06 }, 0.4);
+    const st = { trigger: poster, start: 'top top', end: 'bottom top', scrub: true };
+    gsap.to('.hp-orb-l', { x: 60, y: -110, rotate: 40, ease: 'none', scrollTrigger: st });
+    gsap.to('.hp-orb-r', { x: -70, y: 90, rotate: -50, ease: 'none', scrollTrigger: st });
+    gsap.to('.hp-top', { y: -50, ease: 'none', scrollTrigger: st });
+    gsap.to('.hp-bottom', { y: 40, ease: 'none', scrollTrigger: st });
+    gsap.to('.hp-orbits', { rotate: 10, transformOrigin: '50% 50%', ease: 'none', scrollTrigger: st });
+    gsap.to('.poster-stage', { scale: 0.9, opacity: 0.4, ease: 'none', scrollTrigger: { trigger: poster, start: 'center top', end: 'bottom top', scrub: true } });
+  }
+
+  /* Inner-page decoration drift */
+  gsap.utils.toArray<HTMLElement>('[data-deco]').forEach((d) => {
+    gsap.from(d, { scale: 0.4, rotate: -40, opacity: 0, duration: 1.6, ease: 'elastic.out(1, 0.7)', delay: 0.3 });
+    gsap.to(d, { y: 120, rotate: 25, ease: 'none', scrollTrigger: { trigger: d, start: 'top top', end: '+=800', scrub: true } });
+  });
+  gsap.utils.toArray<HTMLElement>('.sparkle').forEach((s) => {
+    gsap.from(s, { scale: 0, duration: 1, ease: 'back.out(2)', scrollTrigger: { trigger: s, start: 'top 90%', once: true } });
+  });
+  gsap.utils.toArray<HTMLElement>('.final .orb-wrap').forEach((o, i) => {
+    gsap.fromTo(o, { y: 200 * (i ? -1 : 1), rotate: -60 }, { y: -80 * (i ? -1 : 1), rotate: 30, ease: 'none', scrollTrigger: { trigger: '.final', start: 'top bottom', end: 'bottom top', scrub: true } });
+  });
+
+  /* HOME: pinned horizontal words */
   const hero = document.querySelector<HTMLElement>('.hero-pin');
   const track = document.querySelector<HTMLElement>('.hero-track');
   if (hero && track) {
@@ -182,7 +214,7 @@ if (!reduce) {
 /* Industries carousel (works with or without motion) */
 document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((c) => {
   const slides = [...c.querySelectorAll<HTMLElement>('.ind-slide')];
-  const imgs = [...c.querySelectorAll<HTMLElement>('.ind-media img')];
+  const imgs = [...c.querySelectorAll<HTMLElement>('.ind-media .duo')];
   const dots = [...c.querySelectorAll<HTMLButtonElement>('.ind-dot')];
   const tabs = [...c.querySelectorAll<HTMLButtonElement>('.ind-tabs button')];
   let i = 0;

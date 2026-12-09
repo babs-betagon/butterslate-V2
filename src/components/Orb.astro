@@ -1,0 +1,33 @@
+---
+// A vermilion sphere with a ribbed emerald lens, riso-print style.
+interface Props { id: string; class?: string; style?: string; lens?: 'left' | 'right' }
+const { id, class: cls = '', style, lens = 'right' } = Astro.props;
+const lx = lens === 'right' ? 132 : 68;
+const rot = lens === 'right' ? -22 : 22;
+const ribs = Array.from({ length: 22 }, (_, i) => i);
+---
+<svg class={`orb ${cls}`} style={style} viewBox="0 0 200 200" aria-hidden="true">
+  <defs>
+    <radialGradient id={`g-${id}`} cx="38%" cy="32%" r="70%">
+      <stop offset="0" stop-color="#ff7d58" />
+      <stop offset=".45" stop-color="#e34222" />
+      <stop offset="1" stop-color="#a8270f" />
+    </radialGradient>
+    <filter id={`n-${id}`} x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" result="t" />
+      <feColorMatrix in="t" values="0 0 0 0 0.6  0 0 0 0 0.12  0 0 0 0 0.04  0 0 0 .55 0" result="c" />
+      <feComposite in="c" in2="SourceGraphic" operator="in" />
+    </filter>
+    <clipPath id={`l-${id}`}><ellipse cx={lx} cy="112" rx="44" ry="56" transform={`rotate(${rot} ${lx} 112)`} /></clipPath>
+  </defs>
+  <circle cx="100" cy="100" r="96" fill={`url(#g-${id})`} />
+  <circle cx="100" cy="100" r="96" fill="#000" filter={`url(#n-${id})`} />
+  <g clip-path={`url(#l-${id})`}>
+    <rect x="0" y="0" width="200" height="200" fill="#023019" />
+    <g class="lens-ribs" stroke="#e34222" stroke-width="1.6">
+      {ribs.map((i) => <line x1={lx} y1="112" x2={lx + Math.cos((i / ribs.length) * Math.PI * 2) * 80} y2={112 + Math.sin((i / ribs.length) * Math.PI * 2) * 80} />)}
+    </g>
+    <ellipse cx={lx} cy="112" rx="16" ry="21" transform={`rotate(${rot} ${lx} 112)`} fill="#023019" />
+  </g>
+  <ellipse cx={lx} cy="112" rx="44" ry="56" transform={`rotate(${rot} ${lx} 112)`} fill="none" stroke="#023019" stroke-width="2" />
+</svg>

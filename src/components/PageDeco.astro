@@ -1,0 +1,12 @@
+---
+import Orb from './Orb.astro';
+import Sparkle from './Sparkle.astro';
+---
+<div class="hero-deco" aria-hidden="true" data-deco>
+  <svg viewBox="0 0 340 340" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible">
+    <ellipse cx="170" cy="170" rx="165" ry="62" transform="rotate(-24 170 170)" fill="none" stroke="#046a38" stroke-width="1.5" />
+    <ellipse cx="170" cy="170" rx="150" ry="110" transform="rotate(18 170 170)" fill="none" stroke="#e34222" stroke-width="1.2" stroke-dasharray="6 8" />
+  </svg>
+  <Orb id="page-orb" class="float" style="position:relative;width:62%;margin:19%" />
+  <Sparkle style="top:-6%;left:8%;width:46px;height:46px" />
+</div>

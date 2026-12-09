@@ -1,4 +1,5 @@
 ---
+import PageDeco from '../../components/PageDeco.astro';
 import Base from '../../layouts/Base.astro';
 import CtaBlock from '../../components/CtaBlock.astro';
 import { solutions, img, solutionPhoto } from '../../data/site';
@@ -9,6 +10,7 @@ const groups = [
 ---
 <Base title="Solutions" description="Digital systems for construction, EPC and MEP, solar, manufacturing and retail chains, plus founders, startups, small businesses, D2C brands and agencies.">
   <section class="page-hero">
+    <PageDeco />
     <div class="wrap">
       <h1 class="display" data-split>Built around how your industry works</h1>
       <p class="lede">Every industry has its own paperwork, its own approvals and its own way of losing money. We start there.</p>
@@ -23,7 +25,7 @@ const groups = [
         </div>
         <ul class="index-list">
           {solutions.filter((s) => s.group === g.id).map((s) => (
-            <li><a href={`/solutions/${s.slug}`}><span class="peek"><img src={img(solutionPhoto[s.slug], 500, 375)} alt="" loading="lazy" /></span><strong>{s.name}</strong><span>{s.summary}</span><em>Explore</em></a></li>
+            <li><a href={`/solutions/${s.slug}`}><span class="peek duo"><img src={img(solutionPhoto[s.slug], 500, 375)} alt="" loading="lazy" /></span><strong>{s.name}</strong><span>{s.summary}</span><em>Explore</em></a></li>
           ))}
         </ul>
       </div>
