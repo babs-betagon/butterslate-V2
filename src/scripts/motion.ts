@@ -114,12 +114,20 @@ if (!reduce) {
     const tl = gsap.timeline({
       scrollTrigger: { trigger: hero, start: 'top top', end: () => '+=' + distance() * 1.1, pin: true, scrub: 0.8, invalidateOnRefresh: true },
     });
-    tl.to(track, { x: () => -distance(), ease: 'none' }, 0);
+    tl.to(track, { x: () => -distance(), ease: 'none', duration: 1 }, 0);
+    // Each photo pops in while its word crosses the screen, then shrinks away.
+    const d = distance();
+    const vw = window.innerWidth;
     hero.querySelectorAll<HTMLElement>('.hero-pop').forEach((pop) => {
-      const at = Number(pop.dataset.at || 0.2);
-      tl.fromTo(pop, { scale: 0, rotate: Number(pop.dataset.rot || -6) }, { scale: 1, rotate: 0, duration: 0.07, ease: 'back.out(1.6)' }, at);
-      tl.to(pop, { scale: 0, duration: 0.06, ease: 'power2.in' }, at + 0.16);
+      const word = pop.parentElement as HTMLElement;
+      const center = word.offsetLeft + pop.offsetLeft + pop.offsetWidth / 2;
+      const pIn = gsap.utils.clamp(0, 0.95, (center - vw * 0.95) / d);
+      const pOut = gsap.utils.clamp(pIn + 0.08, 1, (center - vw * 0.05) / d);
+      const rot = Number(pop.dataset.rot || -6);
+      tl.fromTo(pop, { scale: 0, rotate: rot }, { scale: 1, rotate: 0, duration: Math.min(0.08, (pOut - pIn) / 3), ease: 'back.out(1.6)' }, pIn);
+      tl.to(pop, { scale: 0, rotate: -rot, duration: Math.min(0.06, (pOut - pIn) / 4), ease: 'power2.in' }, Math.max(pIn + 0.08, pOut - 0.06));
     });
+    tl.set({}, {}, 1);
     gsap.from('.hero-word', { yPercent: 40, opacity: 0, duration: 1.4, ease: 'expo.out', stagger: 0.08, delay: 0.15 });
     gsap.from('.hero-intro, .hero-scrollhint', { y: 30, opacity: 0, duration: 1.2, ease: 'expo.out', delay: 0.5 });
   }
