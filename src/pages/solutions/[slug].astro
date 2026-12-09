@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CtaBlock from '../../components/CtaBlock.astro';
-import { contact, solutions, services } from '../../data/site';
+import { solutions, services, img, solutionPhoto } from '../../data/site';
 export function getStaticPaths() {
   return solutions.map((s) => ({ params: { slug: s.slug }, props: { solution: s } }));
 }
@@ -13,22 +13,23 @@ const others = solutions.filter((s) => s.group === solution.group && s.slug !== 
   <section class="page-hero">
     <div class="wrap">
       <p class="crumbs"><a href="/solutions">Solutions</a> / {solution.name}</p>
-      <h1 class="display">{solution.headline}</h1>
+      <h1 class="display" data-split>{solution.headline}</h1>
       <p class="lede">{solution.summary}</p>
       <div class="btn-row mt-m">
         <a class="btn btn-primary" href="/book-a-call">Book a discovery call</a>
       </div>
+      <div class="img-reveal page-hero-media"><img src={img(solutionPhoto[solution.slug], 2000)} alt={solution.name} /></div>
     </div>
   </section>
   <section class="section-tight">
     <div class="wrap split">
-      <div class="split-head"><h2 class="h2">Sound familiar?</h2></div>
+      <div class="split-head"><h2 class="h2" data-split>Sound familiar?</h2></div>
       <ul class="problems">{solution.problems.map((p) => <li><p style="color:var(--ink);font-size:1.15rem;font-weight:560">{p}</p></li>)}</ul>
     </div>
   </section>
   <section class="section dark">
     <div class="wrap">
-      <div class="section-head"><h2 class="h2">What we build for {solution.name.toLowerCase()}</h2></div>
+      <div class="section-head"><h2 class="h2" data-split>What we build for {solution.name.toLowerCase()}</h2></div>
       <div class="detail-grid">
         {solution.build.map((b) => <div class="detail-item" style="border-top-color:var(--line-dark)"><h3 class="h3">{b.title}</h3><p style="color:#aab4c2">{b.text}</p></div>)}
       </div>

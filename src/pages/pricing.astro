@@ -28,7 +28,7 @@ const faqs = [
 <Base title="Pricing" description="Website plans from ₹20,000 with monthly care from ₹2,000. ERP, CRM and custom software quoted per project. Add-ons for SEO, WhatsApp automation, e-commerce and more.">
   <section class="page-hero">
     <div class="wrap">
-      <h1 class="display">Grow at your own pace</h1>
+      <h1 class="display" data-split>Grow at your own pace</h1>
       <p class="lede">Clear website plans to get you online, and fixed project quotes when you are ready for business systems. No hidden costs.</p>
     </div>
   </section>
@@ -65,7 +65,7 @@ const faqs = [
   <section class="section alt">
     <div class="wrap split">
       <div class="split-head">
-        <h2 class="h2">Add-ons</h2>
+        <h2 class="h2" data-split>Add-ons</h2>
         <p class="lede">Add these to any plan whenever you need them.</p>
       </div>
       <div style="overflow-x:auto">
@@ -78,7 +78,7 @@ const faqs = [
   </section>
   <section class="section">
     <div class="wrap split">
-      <div class="split-head"><h2 class="h2">Pricing questions</h2></div>
+      <div class="split-head"><h2 class="h2" data-split>Pricing questions</h2></div>
       <div class="faq">{faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
     </div>
   </section>

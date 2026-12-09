@@ -13,7 +13,7 @@ const faqs = [
 <Base title="Contact" description="Talk to Butterslate about your website, ERP, CRM, app or automation project. Book a discovery call, WhatsApp us or send an enquiry.">
   <section class="page-hero">
     <div class="wrap">
-      <h1 class="display">Let’s talk about your business</h1>
+      <h1 class="display" data-split>Let’s talk about your business</h1>
       <p class="lede">Book a 30-minute call, send us a message or ping us on WhatsApp. You will hear back within one working day.</p>
       <div class="btn-row mt-m">
         <a class="btn btn-primary" href="/book-a-call">Book a discovery call</a>
@@ -39,7 +39,7 @@ const faqs = [
   </section>
   <section class="section alt">
     <div class="wrap split">
-      <div class="split-head"><h2 class="h2">Common questions</h2></div>
+      <div class="split-head"><h2 class="h2" data-split>Common questions</h2></div>
       <div class="faq">{faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
     </div>
   </section>

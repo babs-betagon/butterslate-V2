@@ -1,14 +1,15 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CtaBlock from '../../components/CtaBlock.astro';
-import { pillars, services, process } from '../../data/site';
+import { pillars, services, process, img } from '../../data/site';
 ---
 <Base title="Services" description="ERP and CRM development, custom software, websites, apps, automation, AI, branding and marketing for growing businesses. Everything digital, from one team.">
   <section class="page-hero">
     <div class="wrap">
-      <h1 class="display">Everything digital your business needs, from one team</h1>
+      <h1 class="display" data-split>Everything digital your business needs, from one team</h1>
       <p class="lede">From the software that runs your operations to the website and marketing that bring in customers. Pick one service or let us build the whole system.</p>
     </div>
+    <div class="wrap"><div class="img-reveal page-hero-media"><img src={img('inspectors', 2000)} alt="Engineers inspecting a site together" /></div></div>
   </section>
   <section class="section-tight" style="padding-top:0">
     <div class="wrap pillars paper">
@@ -30,7 +31,7 @@ import { pillars, services, process } from '../../data/site';
   <section class="section alt">
     <div class="wrap">
       <div class="section-head">
-        <h2 class="h2">How we work</h2>
+        <h2 class="h2" data-split>How we work</h2>
         <p class="lede">Weekly demos, one point of contact and no surprises on scope or cost.</p>
       </div>
       <ol class="steps">

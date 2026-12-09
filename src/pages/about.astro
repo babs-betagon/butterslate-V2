@@ -1,4 +1,5 @@
 ---
+import { img } from '../data/site';
 import Base from '../layouts/Base.astro';
 import CtaBlock from '../components/CtaBlock.astro';
 const values = [
@@ -11,14 +12,15 @@ const values = [
 <Base title="About" description="Butterslate is a hybrid technology studio that builds software, websites and automation for physical businesses. Founded by Subham Mohanty.">
   <section class="page-hero">
     <div class="wrap">
-      <h1 class="display">We build the digital backbone for real-world businesses</h1>
+      <h1 class="display" data-split>We build the digital backbone for real-world businesses</h1>
       <p class="lede">Butterslate is a hybrid studio of engineers, designers and marketers. We help businesses that run on sites, shop floors and outlets put their operations on software they can trust.</p>
     </div>
+    <div class="wrap"><div class="img-reveal page-hero-media"><img src={img('meeting', 2000)} alt="Team working together around a table" /></div></div>
   </section>
   <section class="section-tight">
     <div class="wrap split">
       <div class="split-head">
-        <h2 class="h2">Why Butterslate exists</h2>
+        <h2 class="h2" data-split>Why Butterslate exists</h2>
         <p class="muted mt-s">From the founder, Subham Mohanty</p>
       </div>
       <div class="prose" style="font-size:1.1rem">
@@ -43,7 +45,7 @@ const values = [
   </section>
   <section class="section">
     <div class="wrap">
-      <div class="section-head"><h2 class="h2">What we stand for</h2></div>
+      <div class="section-head"><h2 class="h2" data-split>What we stand for</h2></div>
       <div class="detail-grid">{values.map(([t, d]) => <div class="detail-item"><h3 class="h3">{t}</h3><p>{d}</p></div>)}</div>
       <div class="facts">
         <div><strong>10+</strong>projects delivered</div>

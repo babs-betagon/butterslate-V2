@@ -10,6 +10,9 @@ export const contact = {
   // Google Apps Script web app that writes form submissions to the "Butterslate Website Leads" sheet.
   // See google-apps-script/Code.gs.
   formEndpoint: 'APPS_SCRIPT_URL',
+  // Temporary fallback, used only until formEndpoint holds the Apps Script URL.
+  fallbackForm: 'https://formspree.io/f/xldbjodk',
+  fallbackKpiForm: 'https://formspree.io/f/xblgwrpb',
   socials: [
     { label: 'LinkedIn', href: 'https://linkedin.com/company/butterslate' },
     { label: 'Instagram', href: 'https://instagram.com/butterslate' },
@@ -538,5 +541,47 @@ export const process = [
   { title: 'Launch & support', text: 'We go live, watch closely and keep improving it with you.' },
 ];
 
+export const formAction = (kind: string) =>
+  contact.formEndpoint.startsWith('https://script.google.com/')
+    ? contact.formEndpoint
+    : kind === 'kpi' ? contact.fallbackKpiForm : contact.fallbackForm;
+
 export const serviceBySlug = (slug: string) => services.find((s) => s.slug === slug)!;
 export const solutionBySlug = (slug: string) => solutions.find((s) => s.slug === slug)!;
+
+// Photography: Unsplash (free licence), served from Unsplash's CDN.
+export const photos = {
+  siteTeam: 'photo-1768926968986-a88590ce5025',
+  crane: 'photo-1673978481178-b4d72cfd2fb9',
+  inspectors: 'photo-1694521787193-9293daeddbaa',
+  factory: 'photo-1581091212991-8891c7d4bd9b',
+  assembly: 'photo-1589793463357-5fb813435467',
+  solarField: 'photo-1509391366360-2e959784a276',
+  solarRoof: 'photo-1624397640148-949b1732bb0a',
+  store: 'photo-1441986300917-64674bd600d8',
+  aisle: 'photo-1578916171728-46686eac8d58',
+  warehouse: 'photo-1553413077-190dd305871c',
+  boxes: 'photo-1586528116311-ad8dd3c8310d',
+  team: 'photo-1522071820081-009f0129c71c',
+  meeting: 'photo-1521737604893-d14cc237f11d',
+  analytics: 'photo-1551288049-bebda4e38f71',
+  laptop: 'photo-1460925895917-afdab827c52f',
+  siteManager: 'photo-1716037991590-c975184b37df',
+} as const;
+export type PhotoKey = keyof typeof photos;
+export const img = (key: PhotoKey, w = 1200, h?: number) =>
+  `https://images.unsplash.com/${photos[key]}?auto=format&fit=crop&q=72&w=${w}${h ? `&h=${h}` : ''}`;
+
+export const pillarPhoto: Record<string, PhotoKey> = { systems: 'analytics', digital: 'laptop', automation: 'warehouse', growth: 'store' };
+export const solutionPhoto: Record<string, PhotoKey> = {
+  'construction-real-estate': 'crane',
+  'epc-mep': 'inspectors',
+  solar: 'solarRoof',
+  manufacturing: 'factory',
+  'retail-chains': 'aisle',
+  entrepreneurs: 'meeting',
+  'tech-startups': 'team',
+  'small-businesses': 'boxes',
+  'd2c-brands': 'store',
+  agencies: 'laptop',
+};

@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { contact } from '../data/site';
+import { contact, formAction } from '../data/site';
 const field = (id: string) => `apply-${id}`;
 const selects = [
   { name: 'role', label: 'Your role', required: true, options: ['Founder or owner', 'Director or partner', 'Manager', 'Other'] },
@@ -25,7 +25,7 @@ const selects = [
         <p class="muted mt-m">Prefer to talk first? <a class="textlink" href={contact.whatsapp} target="_blank" rel="noopener">WhatsApp us</a> or call <a class="textlink" href={contact.phoneHref}>{contact.phone}</a>.</p>
       </div>
       <div class="tool">
-        <form class="form" id="apply-form" action={contact.formEndpoint} method="POST" data-calendly={contact.calendly}>
+        <form class="form" id="apply-form" action={formAction('application')} method="POST" data-calendly={contact.calendly}>
           <input type="hidden" name="form" value="application" />
           <input type="hidden" name="page" value="" />
           <input type="hidden" name="plan" value="" />
@@ -98,9 +98,14 @@ const selects = [
     const data = new FormData(form);
     data.set('page', document.referrer ? new URL(document.referrer).pathname : location.pathname);
     try {
-      if (!form.action.startsWith('https://script.google.com/')) throw new Error('Form endpoint not set');
-      // Apps Script answers through a redirect without CORS headers, so the response can't be read.
-      await fetch(form.action, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(data as any) });
+      if (form.action.startsWith('https://script.google.com/')) {
+        // Apps Script answers through a redirect without CORS headers, so the response can't be read.
+        await fetch(form.action, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(data as any) });
+      } else {
+        data.set('_subject', 'New call application: ' + (data.get('name') || ''));
+        const res = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error('Form service error');
+      }
       const cal = new URL(form.dataset.calendly!);
       cal.searchParams.set('name', String(data.get('name') || ''));
       cal.searchParams.set('email', String(data.get('email') || ''));

@@ -1,103 +1,96 @@
 ---
 import Base from '../layouts/Base.astro';
-import Schematic from '../components/Schematic.astro';
-import CtaBlock from '../components/CtaBlock.astro';
-import { contact, pillars, services, solutions, testimonials, process } from '../data/site';
+import { pillars, services, solutions, testimonials, process, img, solutionPhoto, type PhotoKey } from '../data/site';
+
 const industries = solutions.filter((s) => s.group === 'industries');
+
+const heroWords: { t: string; it?: boolean; pop?: { key: PhotoKey; at: number; style: string; rot?: number } }[] = [
+  { t: 'Software' },
+  { t: 'that' },
+  { t: 'runs', pop: { key: 'siteManager', at: 0.06, style: 'width:17vw;height:22vw;left:20%;top:-62%', rot: -8 } },
+  { t: 'sites,', it: true, pop: { key: 'crane', at: 0.2, style: 'width:24vw;height:16vw;left:42%;top:58%', rot: 6 } },
+  { t: 'stores,', it: true, pop: { key: 'aisle', at: 0.36, style: 'width:20vw;height:14vw;left:18%;top:-50%', rot: -5 } },
+  { t: 'factories', it: true, pop: { key: 'factory', at: 0.52, style: 'width:24vw;height:16vw;left:50%;top:62%', rot: 7 } },
+  { t: '&' },
+  { t: 'the' },
+  { t: 'people', pop: { key: 'team', at: 0.7, style: 'width:20vw;height:14vw;left:30%;top:-56%', rot: -6 } },
+  { t: 'behind', it: true },
+  { t: 'them.' },
+];
+
+// Statement: plain words light up on scroll; chips are inline photos.
+const statement: (string | { chip: PhotoKey } | { em: string })[] = [
+  'We', 'turn', { chip: 'warehouse' }, 'busy,', 'people-dependent', 'businesses', 'into', { chip: 'analytics' }, 'companies', 'that', 'run', 'on', { em: 'systems.' },
+];
+
+const stackSteps = process.map((p, i) => ({
+  ...p,
+  photo: (['meeting', 'inspectors', 'laptop', 'siteTeam', 'analytics'] as PhotoKey[])[i],
+  tags: [['Workshops', 'Process mapping'], ['Workflows', 'Screen design'], ['Weekly demos', 'Build'], ['Real data', 'Team training'], ['Go-live', 'Ongoing support']][i],
+}));
 ---
 <Base
   title="Butterslate | Software, websites and automation for physical businesses"
   description="Butterslate builds ERPs, CRMs, websites, apps and automations for construction, EPC, solar, manufacturing and retail businesses. One team, one system for your whole business."
+  home
 >
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <h1 class="display">Software that runs the business on the ground.</h1>
-        <p class="lede">
-          Butterslate designs and builds the digital side of physical businesses: ERPs, CRMs, websites, apps and automations,
-          all from one team. Your sites, stores, stock, sales and accounts finally live in one system.
-        </p>
-        <div class="btn-row">
-          <a class="btn btn-primary" href="/book-a-call">Book a discovery call</a>
-          <a class="btn btn-ghost" href="#what-we-build">See what we build</a>
-        </div>
-        <p class="hero-note">Working with businesses across India and abroad. Most projects go live in 4 to 12 weeks.</p>
-      </div>
-      <div>
-        <Schematic />
-      </div>
+  <section class="hero-pin" aria-labelledby="hero-title">
+    <h1 id="hero-title" class="sr-only">Software that runs sites, stores, factories and the people behind them.</h1>
+    <div class="hero-track" aria-hidden="true">
+      {heroWords.map((w) => (
+        <span class={`hero-word ${w.it ? 'it' : ''}`}>
+          {w.t}
+          {w.pop && (
+            <span class="hero-pop" data-at={w.pop.at} data-rot={w.pop.rot} style={w.pop.style}>
+              <img src={img(w.pop.key, 700)} alt="" />
+            </span>
+          )}
+        </span>
+      ))}
+    </div>
+    <div class="hero-scrollhint"><i></i>Scroll</div>
+    <div class="hero-intro">
+      <p class="mt-0">Butterslate designs and builds ERPs, CRMs, websites, apps and automations for businesses that run on the ground. One team, one connected system for your sites, stores, stock, sales and accounts.</p>
+      <a class="btn btn-primary" href="/book-a-call">Book a discovery call</a>
     </div>
   </section>
 
-  <div class="builtfor">
-    <div class="wrap builtfor-inner">
-      <span>Built for</span>
-      {industries.map((s) => <a href={`/solutions/${s.slug}`}>{s.name}</a>)}
-      <a href="/solutions">and growing teams</a>
+  <section class="statement">
+    <div class="wrap">
+      <p class="eyebrow" style="justify-content:center">Why we exist</p>
+      <p class="statement-text">
+        {statement.map((s) =>
+          typeof s === 'string' ? <><span class="w">{s}</span> </> :
+          'chip' in s ? <><span class="chip"><img src={img(s.chip, 300, 150)} alt="" /></span> </> :
+          <em class="w">{s.em}</em>
+        )}
+      </p>
     </div>
-  </div>
-
-  <section class="section">
-    <div class="wrap split">
-      <div class="split-head">
-        <h2 class="h2">Your business is scaling. Your systems aren’t.</h2>
-        <p class="lede">As you grow, the cracks show up in the same places. Hiring more people rarely fixes them.</p>
-      </div>
-      <ul class="problems">
-        <li>
-          <h3 class="h3">Everything depends on a few people</h3>
-          <p>Your best employees carry the business in their heads and on WhatsApp. When one is on leave, work stops.</p>
-        </li>
-        <li>
-          <h3 class="h3">You can’t see what’s happening</h3>
-          <p>Projects stall, stock runs out and deadlines slip, and you find out last. Every answer needs a phone call.</p>
-        </li>
-        <li>
-          <h3 class="h3">Manual work eats the day</h3>
-          <p>Registers, spreadsheets, copy-paste and follow-ups take hours that should go to customers and growth.</p>
-        </li>
-        <li>
-          <h3 class="h3">Leads go cold</h3>
-          <p>Enquiries from ads, calls and walk-ins are scattered, so nobody follows up on time and good customers drift away.</p>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="section dark">
-    <div class="wrap bios">
-      <div>
-        <div class="bios-word" aria-hidden="true">BIOS</div>
-        <p class="bios-expand">Business Integrated Operating System</p>
-      </div>
-      <div>
-        <h2 class="h2">Run the company on systems, not on memory.</h2>
-        <p class="lede mt-s">
-          A computer’s BIOS is the layer that makes everything else work. We build the same thing for your business:
-          one connected system for sales, operations, people and money, designed around how you already work.
-        </p>
-        <p class="lede">Every task is tracked, every approval has a trail and every number is live, so the business keeps running whoever is in the office.</p>
+    <div class="expand">
+      <div class="expand-media"><img src={img('siteTeam', 2000)} alt="Construction team reviewing work on site" /></div>
+      <div class="expand-copy">
+        <p>Run the company on systems,</p>
+        <p>not on memory.</p>
+        <small>We call it your BIOS: a Business Integrated Operating System. Every task tracked, every approval recorded and every number live, whoever is in the office today.</small>
       </div>
     </div>
   </section>
 
   <section class="section" id="what-we-build">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 class="h2">One team for everything digital</h2>
-        <p class="lede">We are a hybrid studio: software engineers, designers and marketers under one roof. So the system that runs your operations and the engine that brings in customers are built together and talk to each other.</p>
+    <div class="wrap svc">
+      <div class="svc-head">
+        <p class="eyebrow">Our services</p>
+        <h2 class="h2" data-split>What we bring to the table</h2>
+        <p class="lede">A hybrid team of engineers, designers and marketers, so the system that runs your operations and the engine that brings in customers are built together.</p>
+        <a class="btn btn-primary mt-m" href="/services">Explore all services</a>
       </div>
-      <div class="pillars paper">
-        {pillars.map((p) => (
-          <div class="pillar">
-            <div>
-              <h3>{p.name}</h3>
-              <p class="muted">{p.text}</p>
-            </div>
-            <ul class="pillar-list">
-              {services.filter((s) => s.pillar === p.id).map((s) => (
-                <li><a href={`/services/${s.slug}`}><strong>{s.name}</strong><span>{s.summary}</span></a></li>
-              ))}
+      <div>
+        {pillars.map((p, i) => (
+          <div class="svc-item" data-reveal>
+            <div class="svc-title"><h3>{p.name}</h3><span class="svc-num">({String(i + 1).padStart(2, '0')})</span></div>
+            <p>{p.text}</p>
+            <ul class="svc-links">
+              {services.filter((s) => s.pillar === p.id).map((s) => <li><a href={`/services/${s.slug}`}>{s.name}</a></li>)}
             </ul>
           </div>
         ))}
@@ -105,24 +98,86 @@ const industries = solutions.filter((s) => s.group === 'industries');
     </div>
   </section>
 
-  <section class="section alt">
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      {[...Array(2)].map(() => [...industries.map((s) => s.name), 'Founders', 'D2C brands', 'Agencies'].map((n) => <span>{n}</span>))}
+    </div>
+  </div>
+
+  <section class="section dark ind" data-carousel>
     <div class="wrap">
-      <div class="section-head">
-        <h2 class="h2">How a project runs</h2>
-        <p class="lede">The same five steps on every project, whether it is a website or a company-wide ERP.</p>
+      <p class="eyebrow">Industries</p>
+      <h2 class="h2 mb-m" data-split>Built for businesses that run <em>on the ground</em></h2>
+      <div class="ind-tabs" role="tablist" aria-label="Industries">
+        {industries.map((s) => <button type="button">{s.name}</button>)}
       </div>
-      <ol class="steps">
-        {process.map((p) => <li><h3 class="h3">{p.title}</h3><p>{p.text}</p></li>)}
-      </ol>
+      <div class="ind-stage">
+        <div class="ind-media">
+          {industries.map((s) => <img src={img(solutionPhoto[s.slug], 1400)} alt={s.name} loading="lazy" />)}
+        </div>
+        <div class="ind-card">
+          {industries.map((s) => (
+            <div class="ind-slide">
+              <h3>{s.headline}</h3>
+              <p>{s.summary}</p>
+              <ul>{s.build.slice(0, 3).map((b) => <li>{b.title}</li>)}</ul>
+              <a class="textlink" href={`/solutions/${s.slug}`}>Explore {s.name.toLowerCase()}</a>
+            </div>
+          ))}
+          <div class="ind-controls mt-m">
+            <button class="ind-arrow" type="button" data-prev aria-label="Previous industry">‹</button>
+            {industries.map((s) => <button class="ind-dot" type="button" aria-label={`Show ${s.name}`}></button>)}
+            <button class="ind-arrow" type="button" data-next aria-label="Next industry">›</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark" style="padding-top:0">
+    <div class="wrap">
+      <div class="stack-head">
+        <div>
+          <p class="eyebrow">How we work</p>
+          <h2 class="h2" data-split>From messy workflows to <em>one clear system</em></h2>
+        </div>
+        <a class="btn btn-ghost" href="/book-a-call">Start with a discovery call</a>
+      </div>
+      {stackSteps.map((s, i) => (
+        <article class="stack-card">
+          <div class="copy">
+            <div class="tags">{s.tags.map((t) => <span>{t}</span>)}</div>
+            <div class="num">{String(i + 1).padStart(2, '0')}</div>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </div>
+          <div class="media"><img src={img(s.photo, 1200)} alt="" loading="lazy" /></div>
+        </article>
+      ))}
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <h2 class="h2">What clients say</h2>
+        <p class="eyebrow">Track record</p>
+        <h2 class="h2" data-split>Not our first <em>launch</em></h2>
       </div>
-      <div class="quotes">
+      <div class="bignums">
+        <div class="bignum"><strong data-count="10" data-suffix="+">10+</strong><span>Projects delivered</span></div>
+        <div class="bignum"><strong data-count="15">15</strong><span>Services under one roof</span></div>
+        <div class="bignum"><strong data-count="6" data-suffix="+">6+</strong><span>Years of founder experience in sales and business analysis</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Client words</p>
+        <h2 class="h2" data-split>What clients <em>say</em></h2>
+      </div>
+      <div class="quotes" data-stagger>
         {testimonials.map((t) => (
           <figure class="quote">
             <blockquote>{t.quote}</blockquote>
@@ -130,28 +185,21 @@ const industries = solutions.filter((s) => s.group === 'industries');
           </figure>
         ))}
       </div>
-      <div class="facts">
-        <div><strong>10+</strong>projects delivered</div>
-        <div><strong>3 to 5</strong>new clients a month, so every project gets senior attention</div>
-        <div><strong>6+ years</strong>of founder experience in sales and business analysis</div>
-      </div>
     </div>
   </section>
 
-  <section class="section-tight alt">
-    <div class="wrap split" style="align-items:center">
-      <div>
-        <h2 class="h2">Clear pricing, from first website to full ERP</h2>
-      </div>
-      <div>
-        <p class="lede">Website plans start at ₹20,000. Business systems are scoped on a call and priced per project, with a fixed quote before work begins.</p>
-        <div class="btn-row mt-s">
-          <a class="btn btn-ghost" href="/pricing">See pricing</a>
-          <a class="btn btn-ghost" href="/kpi-dashboard">Get a free KPI dashboard</a>
-        </div>
+  <section class="final">
+    <div class="final-img" style="width:22vw;height:15vw;left:4%;top:12%"><img src={img('solarRoof', 800)} alt="" loading="lazy" /></div>
+    <div class="final-img" style="width:17vw;height:22vw;right:6%;top:8%"><img src={img('siteManager', 700)} alt="" loading="lazy" /></div>
+    <div class="final-img" style="width:20vw;height:14vw;left:10%;bottom:6%"><img src={img('boxes', 800)} alt="" loading="lazy" /></div>
+    <div class="final-img" style="width:22vw;height:15vw;right:9%;bottom:10%"><img src={img('analytics', 800)} alt="" loading="lazy" /></div>
+    <div class="final-copy">
+      <p class="eyebrow" style="justify-content:center">Got something in the works?</p>
+      <h2 class="display" data-split>Let’s get your business <em>running on systems</em></h2>
+      <div class="btn-row" style="justify-content:center">
+        <a class="btn btn-primary" href="/book-a-call">Book a discovery call</a>
+        <a class="btn btn-ghost" href="/pricing">See pricing</a>
       </div>
     </div>
   </section>
-
-  <CtaBlock />
 </Base>

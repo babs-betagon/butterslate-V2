@@ -6,8 +6,9 @@ import Footer from '../components/Footer.astro';
 interface Props {
   title: string;
   description: string;
+  home?: boolean;
 }
-const { title, description } = Astro.props;
+const { title, description, home = false } = Astro.props;
 const fullTitle = title.includes('Butterslate') ? title : `${title} | Butterslate`;
 const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', 'https://www.butterslate.com').href;
 ---
@@ -31,12 +32,15 @@ const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', 'https:/
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500,600&display=swap" />
     <script is:inline>
       (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PS8HLQRV');
     </script>
     <script is:inline defer src="/_vercel/insights/script.js"></script>
   </head>
-  <body>
+  <body class={home ? 'is-home' : undefined}>
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PS8HLQRV" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
     <a class="skip" href="#main">Skip to content</a>
     <Header />
@@ -44,5 +48,9 @@ const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', 'https:/
       <slot />
     </main>
     <Footer />
+    <div class="cursor" aria-hidden="true"></div>
+    <script>
+      import '../scripts/motion.ts';
+    </script>
   </body>
 </html>
