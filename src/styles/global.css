@@ -183,7 +183,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 500; }
 @media (max-width: 760px) {
   /* Phones: no pinning. The headline drifts sideways on its own and photos sit beside their words. */
   .hero-pin { height: auto; padding: 96px 0 44px; }
-  .hero-track { position: relative; top: auto; transform: none; padding: 92px 0 118px 6vw; animation: heroDrift 26s linear infinite alternate; }
+  .hero-track { position: relative; top: auto; width: max-content; transform: none; padding: 92px 6vw 110px; animation: heroDrift 26s linear infinite alternate; }
   .hero-pop { transform: rotate(-4deg); width: 36vw !important; height: 27vw !important; }
   .hero-intro { position: relative; right: auto; bottom: auto; width: auto; padding: 0 var(--pad); }
   .hero-scrollhint { display: none; }
