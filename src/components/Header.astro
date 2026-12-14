@@ -33,7 +33,7 @@ const links = [
       </ul>
     </nav>
     <div class="menu-side">
-      <img src={img('siteManager', 800, 600)} alt="" loading="lazy" />
+      <img data-src={img('siteManager', 800, 600)} alt="" decoding="async" width="800" height="600" />
       <ul>
         <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
         <li><a href={contact.phoneHref}>{contact.phone}</a></li>

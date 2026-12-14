@@ -23,7 +23,7 @@ const groups = [
         </div>
         <ul class="index-list">
           {solutions.filter((s) => s.group === g.id).map((s) => (
-            <li><a href={`/solutions/${s.slug}`}><span class="peek"><img src={img(solutionPhoto[s.slug], 500, 375)} alt="" loading="lazy" /></span><strong>{s.name}</strong><span>{s.summary}</span><em>Explore</em></a></li>
+            <li><a href={`/solutions/${s.slug}`}><span class="peek"><img src={img(solutionPhoto[s.slug], 500, 375)} alt="" loading="lazy" decoding="async" /></span><strong>{s.name}</strong><span>{s.summary}</span><em>Explore</em></a></li>
           ))}
         </ul>
       </div>

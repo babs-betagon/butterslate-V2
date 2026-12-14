@@ -572,6 +572,9 @@ export type PhotoKey = keyof typeof photos;
 export const img = (key: PhotoKey, w = 1200, h?: number) =>
   `https://images.unsplash.com/${photos[key]}?auto=format&fit=crop&q=72&w=${w}${h ? `&h=${h}` : ''}`;
 
+export const srcset = (key: PhotoKey, widths: number[], ratio?: number) =>
+  widths.map((w) => `${img(key, w, ratio ? Math.round(w * ratio) : undefined)} ${w}w`).join(', ');
+
 export const pillarPhoto: Record<string, PhotoKey> = { systems: 'analytics', digital: 'laptop', automation: 'warehouse', growth: 'store' };
 export const solutionPhoto: Record<string, PhotoKey> = {
   'construction-real-estate': 'crane',

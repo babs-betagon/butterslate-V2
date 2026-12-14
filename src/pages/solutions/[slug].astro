@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CtaBlock from '../../components/CtaBlock.astro';
-import { solutions, services, img, solutionPhoto } from '../../data/site';
+import { solutions, services, img, srcset, solutionPhoto } from '../../data/site';
 export function getStaticPaths() {
   return solutions.map((s) => ({ params: { slug: s.slug }, props: { solution: s } }));
 }
@@ -18,7 +18,7 @@ const others = solutions.filter((s) => s.group === solution.group && s.slug !== 
       <div class="btn-row mt-m">
         <a class="btn btn-primary" href="/book-a-call">Book a discovery call</a>
       </div>
-      <div class="img-reveal page-hero-media"><img src={img(solutionPhoto[solution.slug], 2000)} alt={solution.name} /></div>
+      <div class="img-reveal page-hero-media"><img src={img(solutionPhoto[solution.slug], 1400)} srcset={srcset(solutionPhoto[solution.slug], [640, 960, 1400, 2000])} sizes="(max-width: 1320px) 100vw, 1220px" alt={solution.name} decoding="async" /></div>
     </div>
   </section>
   <section class="section-tight">

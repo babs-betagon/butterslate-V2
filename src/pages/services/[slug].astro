@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CtaBlock from '../../components/CtaBlock.astro';
-import { pillars, services, solutions, process, img, pillarPhoto } from '../../data/site';
+import { pillars, services, solutions, process, img, srcset, pillarPhoto } from '../../data/site';
 export function getStaticPaths() {
   return services.map((s) => ({ params: { slug: s.slug }, props: { service: s } }));
 }
@@ -21,7 +21,7 @@ const fits = solutions.filter((s) => service.goodFor.includes(s.slug));
         <a class="btn btn-ghost" href="/pricing">See pricing</a>
       </div>
       <div class="page-band">
-        <div class="img-reveal"><img src={img(pillarPhoto[service.pillar], 1600)} alt="" /></div>
+        <div class="img-reveal"><img src={img(pillarPhoto[service.pillar], 1100)} srcset={srcset(pillarPhoto[service.pillar], [700, 1100, 1600])} sizes="(max-width: 860px) 100vw, 58vw" alt="" decoding="async" /></div>
         <div class="band-card" data-reveal>
           <h2 class="h3">What you get</h2>
           <ul class="checks">{service.outcomes.map((o) => <li>{o}</li>)}</ul>
