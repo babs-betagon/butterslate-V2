@@ -2,10 +2,9 @@
 import { contact, img } from '../data/site';
 const links = [
   { href: '/', label: 'Home' },
+  { href: '/industries', label: 'Industries' },
   { href: '/services', label: 'Services' },
-  { href: '/solutions', label: 'Solutions' },
   { href: '/work', label: 'Work' },
-  { href: '/pricing', label: 'Pricing' },
   { href: '/about', label: 'About' },
   { href: '/resources', label: 'Resources' },
   { href: '/contact', label: 'Contact' },
@@ -18,7 +17,7 @@ const links = [
       <span class="wordmark">butterslate</span>
     </a>
     <div class="header-actions">
-      <a class="btn btn-primary header-cta" href="/book-a-call">Let’s talk</a>
+      <a class="btn btn-primary header-cta" href="/book-a-call">Book an audit</a>
       <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
         <span class="inner"><span></span><span></span><span></span></span>
       </button>
@@ -33,7 +32,7 @@ const links = [
       </ul>
     </nav>
     <div class="menu-side">
-      <img src={img('siteManager', 800, 600)} alt="" loading="lazy" />
+      <img src={img('portDusk', 800, 600)} alt="" loading="lazy" />
       <ul>
         <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
         <li><a href={contact.phoneHref}>{contact.phone}</a></li>

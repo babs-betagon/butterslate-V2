@@ -1,0 +1,94 @@
+---
+import Base from '../../layouts/Base.astro';
+import CtaBlock from '../../components/CtaBlock.astro';
+import { sectors, engines, services, ladder, img } from '../../data/site';
+export function getStaticPaths() {
+  return sectors.map((s) => ({ params: { slug: s.slug }, props: { sector: s } }));
+}
+const { sector } = Astro.props;
+const svc = services.filter((s) => sector.services.includes(s.slug));
+const others = sectors.filter((s) => s.slug !== sector.slug);
+---
+<Base title={sector.name} description={`${sector.summary} ${sector.headline}.`}>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="crumbs"><a href="/industries">Industries</a> / {sector.name}</p>
+      <h1 class="display" data-split>{sector.headline}</h1>
+      <p class="lede">{sector.summary}</p>
+      <ul class="sub-chips mt-m">{sector.sub.map((s) => <li>{s}</li>)}</ul>
+      <div class="btn-row mt-m">
+        <a class="btn btn-primary" href="/book-a-call">Book an operations audit</a>
+        <a class="btn btn-ghost" href="#core">See your operations core</a>
+      </div>
+      <div class="img-reveal page-hero-media"><img src={img(sector.photo, 2000)} alt={sector.name} /></div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="stat-hero" data-reveal>
+        <strong>{sector.stat.value}</strong>
+        <div><p>{sector.stat.label}</p><a href={sector.stat.href} target="_blank" rel="noopener">Source: {sector.stat.source}</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap split">
+      <div class="split-head"><h2 class="h2" data-split>Sound <em>familiar?</em></h2></div>
+      <ul class="problems">{sector.problems.map((p) => <li><p style="color:var(--ink);font-size:1.15rem;font-weight:560">{p}</p></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section dark" id="core">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Your operations core</p>
+        <h2 class="h2" data-split>Six engines, built for <em>{sector.name.toLowerCase()}</em></h2>
+        <p class="lede">The same core we build in every industry, shaped around your sites, people and paperwork.</p>
+      </div>
+      <div class="core-grid" data-stagger>
+        {engines.map((e, i) => (
+          <article class="core-card">
+            <span class="n">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{e.name}</h3>
+            <span class="line">{e.line}</span>
+            <p class="sector-line">{sector.core[e.id]}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><h2 class="h2" data-split>What we build for <em>{sector.name.toLowerCase()}</em></h2></div>
+      <div class="detail-grid">
+        {sector.build.map((b) => <div class="detail-item"><h3 class="h3">{b.title}</h3><p>{b.text}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight alt">
+    <div class="wrap">
+      <div class="section-head" style="margin-bottom:32px"><h2 class="h2" data-split>How it <em>starts</em></h2></div>
+      <ol class="ladder">
+        {ladder.map((l, i) => <li><b>{String(i + 1).padStart(2, '0')}</b><h3 class="h3">{l.title}</h3><p>{l.text}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap split">
+      <div>
+        <h2 class="h3">Services involved</h2>
+        <ul class="chips mt-s">{svc.map((s) => <li><a href={`/services/${s.slug}`}>{s.name}</a></li>)}</ul>
+      </div>
+      <div>
+        <h2 class="h3">Other industries</h2>
+        <ul class="chips mt-s">{others.map((o) => <li><a href={`/industries/${o.slug}`}>{o.name}</a></li>)}</ul>
+      </div>
+    </div>
+  </section>
+  <CtaBlock title={`Show us one ${sector.name.split(' ')[0].toLowerCase()} workflow. We’ll show you what to automate first.`} />
+</Base>

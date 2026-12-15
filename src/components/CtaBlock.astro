@@ -3,8 +3,8 @@ import { contact } from '../data/site';
 import ConsultForm from './ConsultForm.astro';
 interface Props { title?: string; text?: string; id?: string }
 const {
-  title = 'Tell us how your business runs. We will show you what to build first.',
-  text = 'A 30-minute discovery call with our team. No pitch deck, just a clear look at where software will save you the most time and money.',
+  title = 'Show us one workflow. We will show you what to automate first.',
+  text = 'A free operations audit with our team. No pitch deck: we map one workflow, show where hours and money leak, and hand you a one-page automation map.',
   id = 'cta-form',
 } = Astro.props;
 ---
@@ -14,7 +14,7 @@ const {
       <h2 class="h2" data-split>{title}</h2>
       <p class="lede">{text}</p>
       <div class="btn-row mt-m">
-        <a class="btn btn-primary" href="/book-a-call">Book a discovery call</a>
+        <a class="btn btn-primary" href="/book-a-call">Book an operations audit</a>
         <a class="btn btn-ghost" href={contact.whatsapp} target="_blank" rel="noopener">WhatsApp us</a>
       </div>
       <ul class="contact-lines">

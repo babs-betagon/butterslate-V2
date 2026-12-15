@@ -1,13 +1,13 @@
 ---
-import { contact, services, solutions } from '../data/site';
+import { contact, services, sectors } from '../data/site';
 const year = new Date().getFullYear();
-const topServices = ['erp-development', 'crm-development', 'custom-software', 'web-development', 'ai-automation', 'digital-marketing'];
+const topServices = ['erp-development', 'custom-software', 'ai-automation', 'data-analytics', 'cloud-solutions', 'web-development'];
 ---
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-cta">
-      <h2 class="h2" data-split>Let’s build your <em>business system.</em></h2>
-      <a class="btn btn-butter" href="/book-a-call">Book a discovery call</a>
+      <h2 class="h2" data-split>Let’s put your operation <em>on one system.</em></h2>
+      <a class="btn btn-butter" href="/book-a-call">Book an operations audit</a>
     </div>
     <div class="footer-top">
       <div class="footer-brand">
@@ -15,7 +15,7 @@ const topServices = ['erp-development', 'crm-development', 'custom-software', 'w
           <img src="/logo.png" alt="" width="34" height="34" />
           <span class="wordmark">butterslate</span>
         </a>
-        <p>Software, websites and automation for businesses that run on the ground. Built in India, for clients everywhere.</p>
+        <p>High-end software and automation for energy, natural resources, construction, manufacturing and logistics. Built in India, for operations everywhere.</p>
       </div>
       <div>
         <h3>Services</h3>
@@ -28,10 +28,10 @@ const topServices = ['erp-development', 'crm-development', 'custom-software', 'w
         </ul>
       </div>
       <div>
-        <h3>Solutions</h3>
+        <h3>Industries</h3>
         <ul>
-          {solutions.filter((s) => s.group === 'industries').map((s) => <li><a href={`/solutions/${s.slug}`}>{s.name}</a></li>)}
-          <li><a href="/solutions">All solutions</a></li>
+          {sectors.map((s) => <li><a href={`/industries/${s.slug}`}>{s.name}</a></li>)}
+          <li><a href="/industries">The Operations Core</a></li>
         </ul>
       </div>
       <div>

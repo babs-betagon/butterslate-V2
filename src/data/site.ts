@@ -35,23 +35,23 @@ export type Service = {
 export const pillars = [
   {
     id: 'systems',
-    name: 'Business systems',
-    text: 'ERP, CRM and custom software that runs your sites, stores, stock, people and money from one place.',
-  },
-  {
-    id: 'digital',
-    name: 'Websites & apps',
-    text: 'Websites, web apps and mobile apps that win customers and give them a reason to come back.',
+    name: 'Operations software',
+    text: 'ERPs, plant and site systems, field apps and portals built around how your operation actually runs.',
   },
   {
     id: 'automation',
     name: 'Automation & AI',
-    text: 'Workflows, WhatsApp, AI assistants and cloud setups that take repetitive work off your team.',
+    text: 'Workflows, WhatsApp, document reading and AI agents that take repetitive work and blind spots off your team.',
+  },
+  {
+    id: 'digital',
+    name: 'Apps & integrations',
+    text: 'Mobile apps for the field, web apps for the office, and integrations with Tally, SAP and the tools you already use.',
   },
   {
     id: 'growth',
-    name: 'Brand & growth',
-    text: 'Branding, marketing, SEO and ongoing care that keep new enquiries coming in.',
+    name: 'Brand & presence',
+    text: 'The basics, done properly: websites, branding, decks and collateral for companies that sell to serious buyers.',
   },
 ];
 
@@ -73,7 +73,7 @@ export const services: Service[] = [
       { title: 'Owner dashboard', text: 'The numbers you check every morning, on one screen and on your phone.' },
     ],
     outcomes: ['One source of truth for the whole company', 'Less dependence on any single employee', 'Faster month-end close and cleaner audits'],
-    goodFor: ['construction-real-estate', 'epc-mep', 'solar', 'manufacturing', 'retail-chains'],
+    goodFor: ['energy-renewables', 'mining-natural-resources', 'construction-infrastructure', 'manufacturing-plants', 'ports-shipping-logistics'],
   },
   {
     slug: 'crm-development',
@@ -91,7 +91,7 @@ export const services: Service[] = [
       { title: 'Sales reports', text: 'Conversion by source, salesperson and stage, updated live.' },
     ],
     outcomes: ['Faster response to every enquiry', 'Clear accountability for each salesperson', 'Marketing spend tied to real revenue'],
-    goodFor: ['construction-real-estate', 'solar', 'small-businesses', 'd2c-brands', 'agencies'],
+    goodFor: ['construction-infrastructure', 'energy-renewables'],
   },
   {
     slug: 'custom-software',
@@ -108,7 +108,7 @@ export const services: Service[] = [
       { title: 'Integrations', text: 'Connect Tally, Zoho, Google Sheets, payment gateways and your existing software.' },
     ],
     outcomes: ['Hours of manual work removed every week', 'Fewer errors from copy-pasting between sheets', 'Software that grows with you'],
-    goodFor: ['manufacturing', 'epc-mep', 'agencies', 'small-businesses'],
+    goodFor: ['mining-natural-resources', 'manufacturing-plants', 'energy-renewables', 'ports-shipping-logistics'],
   },
   {
     slug: 'data-analytics',
@@ -125,7 +125,7 @@ export const services: Service[] = [
       { title: 'Forecasting', text: 'Trends and projections for sales, cash flow and inventory.' },
     ],
     outcomes: ['Decisions based on numbers, not guesses', 'Problems caught weeks earlier', 'No more manual weekly reports'],
-    goodFor: ['retail-chains', 'manufacturing', 'd2c-brands', 'tech-startups'],
+    goodFor: ['energy-renewables', 'mining-natural-resources', 'manufacturing-plants', 'ports-shipping-logistics'],
   },
   {
     slug: 'business-consulting',
@@ -142,7 +142,7 @@ export const services: Service[] = [
       { title: 'Tech stack and vendor advice', text: 'Build vs buy decisions, tool selection and IT infrastructure planning.' },
     ],
     outcomes: ['A clear order of priorities', 'Budget spent on what matters first', 'Alignment across your team'],
-    goodFor: ['small-businesses', 'entrepreneurs', 'manufacturing', 'retail-chains'],
+    goodFor: ['manufacturing-plants', 'ports-shipping-logistics'],
   },
   {
     slug: 'web-development',
@@ -160,7 +160,7 @@ export const services: Service[] = [
       { title: 'Backend and APIs', text: 'Secure databases, APIs and integrations that scale.' },
     ],
     outcomes: ['More enquiries from the same traffic', 'A site you can update yourself', 'Built to grow, not rebuilt every year'],
-    goodFor: ['construction-real-estate', 'small-businesses', 'd2c-brands', 'tech-startups'],
+    goodFor: ['construction-infrastructure'],
   },
   {
     slug: 'mvp-development',
@@ -178,7 +178,7 @@ export const services: Service[] = [
       { title: 'Launch support', text: 'Analytics, feedback loops and the next iteration plan.' },
     ],
     outcomes: ['A product in users’ hands within weeks', 'Real data before big spending', 'A credible demo for investors'],
-    goodFor: ['entrepreneurs', 'tech-startups'],
+    goodFor: [],
   },
   {
     slug: 'ui-ux-design',
@@ -195,7 +195,7 @@ export const services: Service[] = [
       { title: 'Design systems', text: 'Reusable components so every new screen stays consistent.' },
     ],
     outcomes: ['Higher conversion on key pages', 'Less training needed for staff tools', 'A consistent look across every product'],
-    goodFor: ['tech-startups', 'd2c-brands', 'agencies'],
+    goodFor: [],
   },
   {
     slug: 'ai-automation',
@@ -213,7 +213,7 @@ export const services: Service[] = [
       { title: 'Automated reports', text: 'Daily and weekly summaries sent to the right people.' },
     ],
     outcomes: ['Hours saved every month', 'Fewer human errors', 'Faster replies to customers'],
-    goodFor: ['small-businesses', 'agencies', 'solar', 'retail-chains'],
+    goodFor: ['energy-renewables', 'mining-natural-resources', 'manufacturing-plants', 'ports-shipping-logistics'],
   },
   {
     slug: 'cloud-solutions',
@@ -230,7 +230,7 @@ export const services: Service[] = [
       { title: 'Cost optimisation', text: 'Right-size your cloud bill.' },
     ],
     outcomes: ['Better uptime', 'Lower hosting costs', 'Data that is safe and recoverable'],
-    goodFor: ['tech-startups', 'manufacturing', 'agencies'],
+    goodFor: ['ports-shipping-logistics', 'manufacturing-plants', 'energy-renewables'],
   },
   {
     slug: 'cybersecurity',
@@ -247,7 +247,7 @@ export const services: Service[] = [
       { title: 'Monitoring', text: 'Alerts for suspicious activity and downtime.' },
     ],
     outcomes: ['Fewer vulnerabilities', 'Clear control over who accesses what', 'Peace of mind for you and your clients'],
-    goodFor: ['small-businesses', 'tech-startups', 'manufacturing'],
+    goodFor: ['manufacturing-plants', 'energy-renewables', 'ports-shipping-logistics'],
   },
   {
     slug: 'branding',
@@ -264,7 +264,7 @@ export const services: Service[] = [
       { title: 'Brand kit', text: 'Business cards, social templates, letterheads and presentation templates.' },
     ],
     outcomes: ['Instant recognition', 'A more premium perception', 'Consistency across every touchpoint'],
-    goodFor: ['entrepreneurs', 'd2c-brands', 'small-businesses'],
+    goodFor: [],
   },
   {
     slug: 'digital-marketing',
@@ -281,7 +281,7 @@ export const services: Service[] = [
       { title: 'Email and WhatsApp marketing', text: 'Nurture leads until they are ready to buy.' },
     ],
     outcomes: ['More qualified leads', 'Lower cost per enquiry', 'Clear reporting on what works'],
-    goodFor: ['d2c-brands', 'construction-real-estate', 'solar', 'small-businesses'],
+    goodFor: ['construction-infrastructure', 'energy-renewables'],
   },
   {
     slug: 'seo-growth',
@@ -298,7 +298,7 @@ export const services: Service[] = [
       { title: 'Conversion optimisation', text: 'Turn more of that traffic into enquiries.' },
     ],
     outcomes: ['Steady organic traffic', 'Higher Google rankings', 'Lower reliance on paid ads'],
-    goodFor: ['construction-real-estate', 'small-businesses', 'd2c-brands'],
+    goodFor: ['construction-infrastructure'],
   },
   {
     slug: 'maintenance-support',
@@ -315,208 +315,191 @@ export const services: Service[] = [
       { title: 'Priority support', text: 'WhatsApp and email support with clear response times.' },
     ],
     outcomes: ['Fewer outages', 'Software that keeps improving', 'One team that knows your system'],
-    goodFor: ['small-businesses', 'retail-chains', 'manufacturing'],
+    goodFor: ['ports-shipping-logistics', 'manufacturing-plants'],
   },
 ];
 
-export type Solution = {
+// The Operations Core: six engines every work-heavy industry runs on.
+// Every sector page shows the same six, in that industry's own words.
+export const engines = [
+  { id: 'workforce', name: 'Workforce', line: 'People, shifts and contractors', text: 'Geo and face attendance, shift rosters, contract labour, safety permits, training records and payroll inputs, across every site and gate.' },
+  { id: 'assets', name: 'Sites & assets', line: 'Plants, sites, machines, vessels', text: 'Daily site and plant logs, inspections, breakdowns, preventive maintenance and uptime for every machine, turbine, truck or crane.' },
+  { id: 'procurement', name: 'Procurement & stores', line: 'Indent to PO to GRN', text: 'Indents, RFQs, approvals, purchase orders, GRNs, vendor portals and live stock across stores and yards.' },
+  { id: 'movement', name: 'Production & movement', line: 'What gets made, moved and dispatched', text: 'Production plans, job cards, weighbridge and gate entries, trips, dispatch and delivery proof.' },
+  { id: 'money', name: 'Money & compliance', line: 'Costs, bills and statutory records', text: 'Cost per site, plant or trip, running bills, Tally or SAP sync, statutory registers and an audit trail on every approval.' },
+  { id: 'command', name: 'Command & AI', line: 'One screen, plus agents that watch it', text: 'Live dashboards for owners and plant heads, and AI agents that flag delays, leakage and bottlenecks before they cost you.' },
+] as const;
+export type EngineId = (typeof engines)[number]['id'];
+
+export type Sector = {
   slug: string;
-  group: 'industries' | 'teams';
   name: string;
+  short: string;
   headline: string;
   summary: string;
+  sub: string[];
+  photo: PhotoKey;
+  stat: { value: string; label: string; source: string; href: string };
   problems: string[];
+  core: Record<EngineId, string>;
   build: { title: string; text: string }[];
   services: string[];
 };
 
-export const solutions: Solution[] = [
+export const sectors: Sector[] = [
   {
-    slug: 'construction-real-estate',
-    group: 'industries',
-    name: 'Construction & real estate',
-    headline: 'Run every site and every sale from one system',
-    summary: 'Project tracking, material control, site reporting and sales CRMs for builders and developers.',
+    slug: 'energy-renewables',
+    name: 'Energy & renewables',
+    short: 'Solar, wind, power and O&M',
+    headline: 'Keep every megawatt, every technician and every spare part accounted for',
+    summary: 'Project, O&M and workforce systems for solar and wind developers, EPCs, power utilities and O&M contractors.',
+    sub: ['Solar EPC & IPPs', 'Wind farms', 'Power & transmission', 'O&M contractors'],
+    photo: 'windFarm',
+    stat: { value: '300 GW', label: 'non-fossil capacity installed in India by July 2026, and the target is 500 GW by 2030', source: 'MNRE via Mercom', href: 'https://mercomindia.com/indias-non-fossil-power-capacity-crosses-300-gw' },
     problems: [
-      'Site updates arrive on WhatsApp, scattered across a dozen chats',
-      'Material is ordered twice, or not at all, and nobody knows until work stops',
-      'Leads from ads and walk-ins go cold before anyone calls back',
+      'Generation and downtime reports are stitched together from SCADA exports and WhatsApp photos',
+      'Cleaning, inspection and breakdown work across dozens of plants is tracked in spreadsheets',
+      'Spares sit at one site while another waits days for the same part',
     ],
+    core: {
+      workforce: 'Technician attendance, cleaning crews, permits to work',
+      assets: 'Plants, inverters, turbines, transformers and their maintenance',
+      procurement: 'Modules, spares and BOS material across project sites',
+      movement: 'Installation progress, commissioning and handover stages',
+      money: 'Project costing, milestone billing, warranty and AMC claims',
+      command: 'Plant performance, availability and loss reasons on one screen',
+    },
     build: [
-      { title: 'Project and site ERP', text: 'Daily progress reports, labour, material and costs per site.' },
+      { title: 'O&M command system', text: 'Work orders, preventive schedules, cleaning cycles and breakdown logs for every plant.' },
+      { title: 'Project execution tracker', text: 'Survey to commissioning: stages, documents, photos and approvals per site.' },
+      { title: 'Spares and stores', text: 'Live stock of modules, inverters and spares across sites, with transfers and reorder alerts.' },
+      { title: 'Generation reporting', text: 'Daily and monthly plant reports for owners and investors, built automatically.' },
+    ],
+    services: ['erp-development', 'custom-software', 'data-analytics', 'ai-automation'],
+  },
+  {
+    slug: 'mining-natural-resources',
+    name: 'Mining & natural resources',
+    short: 'Mines, quarries, minerals and metals',
+    headline: 'Run the pit, the plant and the fleet from one system',
+    summary: 'Production, fleet, safety and workforce systems for mines, quarries, mineral processors and metals plants.',
+    sub: ['Coal & mineral mines', 'Quarries & aggregates', 'Minerals & metals', 'Oil & gas services'],
+    photo: 'mineHaul',
+    stat: { value: '10–15%', label: 'efficiency Indian mining and metals companies can gain through digitalisation and automation', source: 'FICCI–CRISIL report', href: 'https://www.tribuneindia.com/news/business/digital-transformation-could-boost-indian-mining-metals-competitiveness-by-15-ficci-crisil-report' },
+    problems: [
+      'Shift production, trips and diesel are written in registers and keyed in days later',
+      'Contractor manpower and machine hours are billed on trust, not on records',
+      'Safety checks and statutory registers live on paper until an inspection',
+    ],
+    core: {
+      workforce: 'Shift attendance, contractor manpower, safety training and permits',
+      assets: 'Excavators, dumpers, crushers and conveyors with hours and breakdowns',
+      procurement: 'Diesel, explosives, spares and consumables with issue control',
+      movement: 'Trips, weighbridge tickets, stockpiles and dispatch',
+      money: 'Cost per tonne, contractor billing and statutory returns',
+      command: 'Production versus plan, fleet use and diesel per tonne, live',
+    },
+    build: [
+      { title: 'Mine production system', text: 'Shift-wise excavation, trips and tonnage with weighbridge integration.' },
+      { title: 'Fleet and diesel control', text: 'Machine hours, fuel issues, breakdowns and utilisation for every vehicle.' },
+      { title: 'Contractor and workforce', text: 'Attendance, manpower deployment and contractor bills based on actual records.' },
+      { title: 'Safety and compliance', text: 'Digital checklists, incident reports and statutory registers ready for inspection.' },
+    ],
+    services: ['erp-development', 'custom-software', 'data-analytics', 'ai-automation'],
+  },
+  {
+    slug: 'construction-infrastructure',
+    name: 'Construction & infrastructure',
+    short: 'Builders, real estate, EPC and MEP',
+    headline: 'Every site, every contractor and every rupee, visible every day',
+    summary: 'Site, labour, material, billing and sales systems for builders, developers, EPC, MEP and infrastructure contractors.',
+    sub: ['Builders & real estate', 'EPC contractors', 'MEP contractors', 'Infrastructure projects'],
+    photo: 'crane',
+    stat: { value: '₹5.66 lakh Cr', label: 'cumulative cost overrun on India’s large central infrastructure projects (April 2026)', source: 'MoSPI via Business Today', href: 'https://www.businesstoday.in/industry/infra/story/here-are-the-infra-projects-that-have-reported-cost-overruns-over-rs-5-lakh-crore-533298-2026-05-26' },
+    problems: [
+      'The labour register says twelve people worked today; eight turned up',
+      'Material moves between sites on a phone call and never reaches the books',
+      'Running bills and RERA reports take days to assemble from scattered files',
+    ],
+    core: {
+      workforce: 'Site labour, subcontractor gangs, supervisors and wages',
+      assets: 'Sites, towers, equipment and daily progress reports',
+      procurement: 'Indents, POs, GRNs and material transfers between sites',
+      movement: 'Work done against BOQ, stage completion and handovers',
+      money: 'Site-wise costing, RA bills, buyer collections and RERA reports',
+      command: 'Profit, progress and leakage per site, every week',
+    },
+    build: [
+      { title: 'Site accounting (SiteLedger)', text: 'Cash book, expenses and receipts per site, with monthly PDF and Excel reports.' },
+      { title: 'Site and labour tracking', text: 'Daily progress, geo-tagged attendance and subcontractor ledgers.' },
       { title: 'Procurement control', text: 'Indents, POs, GRNs and vendor payments with approvals.' },
-      { title: 'Sales CRM', text: 'Lead capture, site visits, bookings and payment schedules.' },
-      { title: 'Property websites', text: 'Project websites with 3D and 360° walkthroughs that sell before handover.' },
+      { title: 'Sales CRM and collections', text: 'Leads, bookings, demand letters and payment follow-ups for developers.' },
     ],
-    services: ['erp-development', 'crm-development', 'web-development', 'digital-marketing'],
+    services: ['erp-development', 'crm-development', 'custom-software', 'data-analytics'],
   },
   {
-    slug: 'epc-mep',
-    group: 'industries',
-    name: 'EPC & MEP contractors',
-    headline: 'Control projects, people and payments across every contract',
-    summary: 'Systems for contractors juggling multiple projects, subcontractors and billing milestones.',
+    slug: 'manufacturing-plants',
+    name: 'Manufacturing & plants',
+    short: 'Factories, process plants and workshops',
+    headline: 'See the shop floor, the stores and the dispatch bay in real time',
+    summary: 'Production planning, inventory, quality, maintenance and dispatch systems for manufacturers and process plants.',
+    sub: ['Discrete manufacturing', 'Process plants', 'Fabrication & engineering', 'Industrial suppliers'],
+    photo: 'blastFurnace',
+    stat: { value: '21%', label: 'of Indian MSMEs surveyed use ERP or customised business software', source: 'CII–ISB survey via Policy Circle', href: 'https://www.policycircle.org/industry/ai-adoption-lift-msme-productivity/' },
     problems: [
-      'Running bills and milestone payments tracked in spreadsheets',
-      'No single view of manpower and equipment across projects',
-      'Approvals stuck in email threads',
+      'Stock in the system never matches stock in the store',
+      'Delays are discovered at dispatch, not on the shop floor',
+      'Month-end reports are built by hand from five registers',
     ],
-    build: [
-      { title: 'Contract and BOQ tracking', text: 'Scope, quantities, measurements and running bills per contract.' },
-      { title: 'Manpower and equipment', text: 'Attendance, allocation and utilisation across sites.' },
-      { title: 'Subcontractor portal', text: 'Work orders, bills and documents in one place.' },
-      { title: 'Management dashboard', text: 'Margins, cash flow and delays across every project.' },
-    ],
-    services: ['erp-development', 'custom-software', 'data-analytics'],
-  },
-  {
-    slug: 'solar',
-    group: 'industries',
-    name: 'Solar companies',
-    headline: 'From enquiry to installation to service, in one flow',
-    summary: 'Lead management, site surveys, installation tracking and after-sales service for solar businesses.',
-    problems: [
-      'Hundreds of enquiries, few followed up properly',
-      'Survey, subsidy and installation status lives in people’s heads',
-      'Service requests after installation are missed',
-    ],
-    build: [
-      { title: 'Solar CRM', text: 'Leads, quotations, site surveys and follow-ups.' },
-      { title: 'Installation tracker', text: 'Stages, documents, subsidy status and photos per project.' },
-      { title: 'Service desk', text: 'Complaints, AMC visits and technician scheduling.' },
-      { title: 'WhatsApp updates', text: 'Automatic status updates to customers at every stage.' },
-    ],
-    services: ['crm-development', 'ai-automation', 'digital-marketing'],
-  },
-  {
-    slug: 'manufacturing',
-    group: 'industries',
-    name: 'Manufacturing',
-    headline: 'Plan production and see the shop floor in real time',
-    summary: 'Production planning, inventory, quality and dispatch systems for manufacturers.',
-    problems: [
-      'Stock levels never match what the register says',
-      'Production delays found out only at dispatch',
-      'Reports compiled manually at the end of every month',
-    ],
+    core: {
+      workforce: 'Shift attendance, operator skills and contract labour',
+      assets: 'Machines, moulds and utilities with preventive maintenance',
+      procurement: 'Raw material, BOM-driven purchase and vendor follow-up',
+      movement: 'Job cards, WIP, quality checks, batches and dispatch',
+      money: 'Cost per unit, GST billing and Tally or SAP sync',
+      command: 'OEE, output versus plan and stock-outs at a glance',
+    },
     build: [
       { title: 'Production planning', text: 'Orders, BOMs, job cards and machine schedules.' },
-      { title: 'Inventory and stores', text: 'Raw material, WIP and finished goods with live stock.' },
-      { title: 'Quality and dispatch', text: 'Inspection checklists, batches and dispatch tracking.' },
-      { title: 'Automation', text: 'Automatic reorder alerts and daily production reports.' },
+      { title: 'Inventory and stores', text: 'Raw material, WIP and finished goods with live stock and reorder alerts.' },
+      { title: 'Quality and maintenance', text: 'Inspection checklists, batch records and preventive maintenance.' },
+      { title: 'Dispatch and billing', text: 'Dispatch planning, e-way bills, invoices and delivery proof.' },
     ],
-    services: ['erp-development', 'data-analytics', 'ai-automation'],
+    services: ['erp-development', 'custom-software', 'data-analytics', 'ai-automation'],
   },
   {
-    slug: 'retail-chains',
-    group: 'industries',
-    name: 'Retail outlet chains',
-    headline: 'Every outlet, every rupee, visible from one screen',
-    summary: 'Multi-outlet sales, stock, staff and customer systems for retail chains and franchises.',
+    slug: 'ports-shipping-logistics',
+    name: 'Ports, shipping & logistics',
+    short: 'Docks, terminals, fleets and procurement',
+    headline: 'Track every container, truck, vessel and purchase from gate to gate',
+    summary: 'Yard, berth, fleet, warehouse and procurement systems for port operators, shipping agents, logistics companies and supply chains.',
+    sub: ['Ports & docks', 'Shipping & agencies', 'Logistics & fleets', 'Procurement & supply chain'],
+    photo: 'portDusk',
+    stat: { value: '915 MT', label: 'cargo handled by India’s major ports in FY 2025–26, up 7%', source: 'Ministry of Ports, Shipping and Waterways', href: 'https://www.drishtiias.com/daily-updates/daily-news-analysis/indias-major-ports-surge-with-record-cargo' },
     problems: [
-      'Each outlet reports sales differently, and late',
-      'Stock transfers between outlets are hard to track',
-      'No idea who your repeat customers are',
+      'Gate, yard and berth updates move by phone, radio and paper slips',
+      'Trucks wait because nobody knows which load is ready',
+      'Purchase requests are approved on email and compared in Excel',
     ],
+    core: {
+      workforce: 'Gang and shift rosters, drivers and port labour',
+      assets: 'Cranes, reach stackers, trucks, vessels and their maintenance',
+      procurement: 'Requisitions, vendor quotes, POs and approvals',
+      movement: 'Gate in and out, yard position, trips, tracking and proof of delivery',
+      money: 'Cost per trip or container, detention, billing and reconciliation',
+      command: 'Turnaround, utilisation and delays across every location',
+    },
     build: [
-      { title: 'Outlet dashboard', text: 'Sales, stock and staff performance per outlet, live.' },
-      { title: 'Inventory and transfers', text: 'Central stock with transfer and reorder workflows.' },
-      { title: 'Customer loyalty', text: 'Customer database, offers and WhatsApp campaigns.' },
-      { title: 'Online store', text: 'E-commerce connected to the same inventory.' },
+      { title: 'Yard and gate system', text: 'Gate entries, container and cargo positions, and berth schedules.' },
+      { title: 'Fleet and trip management', text: 'Trips, drivers, fuel, tolls, tracking and delivery proof.' },
+      { title: 'Procure-to-pay', text: 'Requisition to payment with approvals, vendor portal and spend analytics.' },
+      { title: 'Warehouse and inventory', text: 'Inbound, storage, picking and outbound with live stock.' },
     ],
-    services: ['erp-development', 'data-analytics', 'web-development', 'ai-automation'],
-  },
-  {
-    slug: 'entrepreneurs',
-    group: 'teams',
-    name: 'Entrepreneurs',
-    headline: 'Turn your idea into a product people can use',
-    summary: 'Product strategy, branding and MVPs for first-time and serial founders.',
-    problems: [
-      'Brilliant ideas stuck in planning loops',
-      'Dev agencies quoting months and lakhs before you have validated anything',
-      'No clear brand or launch plan',
-    ],
-    build: [
-      { title: 'A working product', text: 'An MVP scoped to what your first users need.' },
-      { title: 'A clear brand', text: 'Name, logo and identity that feel established from day one.' },
-      { title: 'A launch strategy', text: 'Landing page, early marketing and feedback loops.' },
-    ],
-    services: ['mvp-development', 'branding', 'business-consulting'],
-  },
-  {
-    slug: 'tech-startups',
-    group: 'teams',
-    name: 'Tech startups',
-    headline: 'Ship faster with a senior team on call',
-    summary: 'Scalable architecture, product design and extra development capacity for startups.',
-    problems: [
-      'Roadmap moving faster than your team can hire',
-      'Early technical decisions that will not scale',
-      'Investor deadlines that cannot slip',
-    ],
-    build: [
-      { title: 'Product development', text: 'Features shipped by an experienced full-stack team.' },
-      { title: 'Architecture review', text: 'A stack and infrastructure plan that scales.' },
-      { title: 'Design system', text: 'Consistent, polished UI as the product grows.' },
-    ],
-    services: ['web-development', 'ui-ux-design', 'cloud-solutions'],
-  },
-  {
-    slug: 'small-businesses',
-    group: 'teams',
-    name: 'Small businesses',
-    headline: 'Enterprise-grade tools without the enterprise price',
-    summary: 'Websites, CRMs and automation sized for growing small businesses.',
-    problems: [
-      'The owner is the bottleneck for every decision',
-      'Customers slip through the cracks as volume grows',
-      'Too many tools that do not talk to each other',
-    ],
-    build: [
-      { title: 'A website that sells', text: 'Modern, fast and easy to update.' },
-      { title: 'A simple CRM', text: 'Every enquiry tracked and followed up.' },
-      { title: 'Automation', text: 'Invoices, reminders and reports that run themselves.' },
-    ],
-    services: ['web-development', 'crm-development', 'ai-automation'],
-  },
-  {
-    slug: 'd2c-brands',
-    group: 'teams',
-    name: 'D2C brands',
-    headline: 'A store, a brand and the data to scale both',
-    summary: 'E-commerce, branding, performance marketing and analytics for direct-to-consumer brands.',
-    problems: [
-      'Rising ad costs with no clarity on what converts',
-      'A store that loads slowly on mobile',
-      'Orders, inventory and customer data in separate tools',
-    ],
-    build: [
-      { title: 'High-converting store', text: 'Fast e-commerce built for mobile buyers.' },
-      { title: 'Brand identity', text: 'Packaging-ready branding that stands out.' },
-      { title: 'Growth analytics', text: 'Revenue, repeat rate and ad performance in one view.' },
-    ],
-    services: ['web-development', 'branding', 'digital-marketing', 'data-analytics'],
-  },
-  {
-    slug: 'agencies',
-    group: 'teams',
-    name: 'Agencies',
-    headline: 'Your white-label tech team',
-    summary: 'Development capacity for marketing and creative agencies, on demand.',
-    problems: [
-      'Saying no to client projects because you lack developers',
-      'Freelancers who disappear mid-project',
-      'Hiring full-time for work that comes in waves',
-    ],
-    build: [
-      { title: 'Expanded service offering', text: 'Offer websites, apps and automation under your brand.' },
-      { title: 'Consistent quality', text: 'An experienced team following best practices on every job.' },
-      { title: 'Flexible capacity', text: 'Scale up or down with your project load.' },
-    ],
-    services: ['web-development', 'custom-software', 'ai-automation'],
+    services: ['erp-development', 'custom-software', 'ai-automation', 'cloud-solutions'],
   },
 ];
+
+export const sectorBySlug = (slug: string) => sectors.find((s) => s.slug === slug)!;
 
 export const testimonials = [
   {
@@ -547,7 +530,6 @@ export const formAction = (kind: string) =>
     : kind === 'kpi' ? contact.fallbackKpiForm : contact.fallbackForm;
 
 export const serviceBySlug = (slug: string) => services.find((s) => s.slug === slug)!;
-export const solutionBySlug = (slug: string) => solutions.find((s) => s.slug === slug)!;
 
 // Photography: Unsplash (free licence), served from Unsplash's CDN.
 export const photos = {
@@ -567,21 +549,32 @@ export const photos = {
   analytics: 'photo-1551288049-bebda4e38f71',
   laptop: 'photo-1460925895917-afdab827c52f',
   siteManager: 'photo-1716037991590-c975184b37df',
+  windFarm: 'photo-1548337138-e87d889cc369',
+  windAerial: 'photo-1452179535021-368bb0edc3a8',
+  mineHaul: 'photo-1786209273552-3b57dec47c94',
+  mineConveyor: 'photo-1787393718167-b24c8e6a89d6',
+  portDusk: 'photo-1590496793907-4d66e2994b4d',
+  containers: 'photo-1562892302-97faedd66f1c',
+  cargoShip: 'photo-1605745341112-85968b19335b',
+  blastFurnace: 'photo-1787285724892-38c3cb5fbbdb',
+  plantInterior: 'photo-1496247749665-49cf5b1022e9',
+  pylon: 'photo-1509391111737-9b07f052f6b6',
+  truckLot: 'photo-1492168732976-2676c584c675',
 } as const;
 export type PhotoKey = keyof typeof photos;
 export const img = (key: PhotoKey, w = 1200, h?: number) =>
   `https://images.unsplash.com/${photos[key]}?auto=format&fit=crop&q=72&w=${w}${h ? `&h=${h}` : ''}`;
 
 export const pillarPhoto: Record<string, PhotoKey> = { systems: 'analytics', digital: 'laptop', automation: 'warehouse', growth: 'store' };
-export const solutionPhoto: Record<string, PhotoKey> = {
-  'construction-real-estate': 'crane',
-  'epc-mep': 'inspectors',
-  solar: 'solarRoof',
-  manufacturing: 'factory',
-  'retail-chains': 'aisle',
-  entrepreneurs: 'meeting',
-  'tech-startups': 'team',
-  'small-businesses': 'boxes',
-  'd2c-brands': 'store',
-  agencies: 'laptop',
-};
+
+// How every engagement starts and grows: the same path in every industry.
+export const ladder = [
+  { title: 'Operations audit', text: 'Free. We map one workflow with your team and show where hours and money leak.' },
+  { title: 'Automation map', text: 'A one-page plan: what to automate first, in what order, with budget and timeline.' },
+  { title: 'First engine live', text: 'One module, such as attendance, stores or plant logs, running in weeks, not quarters.' },
+  { title: 'Your BIOS', text: 'Every engine connected on one database, synced with Tally, SAP or your ERP.' },
+  { title: 'AI on watch', text: 'Agents that read your data daily and flag delays, leakage and bottlenecks.' },
+];
+
+// Public figures used on the site, each with its source.
+export const proofs = sectors.map((s) => ({ ...s.stat, sector: s.name, slug: s.slug }));

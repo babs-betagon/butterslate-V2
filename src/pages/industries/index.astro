@@ -1,0 +1,82 @@
+---
+import Base from '../../layouts/Base.astro';
+import CtaBlock from '../../components/CtaBlock.astro';
+import { engines, sectors, ladder, img } from '../../data/site';
+---
+<Base title="Industries" description="One operations core for every heavy industry: energy and renewables, mining and natural resources, construction and infrastructure, manufacturing, ports, shipping and logistics.">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">The Operations Core</p>
+      <h1 class="display" data-split>One core. <em>Every heavy industry.</em></h1>
+      <p class="lede">A solar O&amp;M team, a quarry, a port and a builder look nothing alike from the outside. Underneath, they run on the same six engines: people, assets, material, movement, money and command. We build each engine around how your operation works, then connect them into one system.</p>
+      <div class="btn-row mt-m">
+        <a class="btn btn-primary" href="/book-a-call">Book an operations audit</a>
+        <a class="btn btn-ghost" href="#matrix">See it for your industry</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="core-grid" data-stagger>
+        {engines.map((e, i) => (
+          <article class={`core-card ${e.id === 'command' ? 'is-ai' : ''}`}>
+            <span class="n">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{e.name}</h3>
+            <span class="line">{e.line}</span>
+            <p>{e.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark" id="matrix">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Where you land</p>
+        <h2 class="h2" data-split>Same six engines. <em>Your industry’s words.</em></h2>
+        <p class="lede">Find your column. Every cell is something we build and connect.</p>
+      </div>
+      <div class="core-matrix-wrap">
+        <table class="core-matrix">
+          <thead>
+            <tr><th scope="col"><span class="sr-only">Engine</span></th>{sectors.map((s) => <th scope="col"><a href={`/industries/${s.slug}`}>{s.name}</a></th>)}</tr>
+          </thead>
+          <tbody>
+            {engines.map((e) => (
+              <tr><th scope="row">{e.name}</th>{sectors.map((s) => <td>{s.core[e.id]}</td>)}</tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="section-head" style="margin-bottom:32px">
+        <h2 class="h2" data-split>Pick your <em>industry</em></h2>
+      </div>
+      <ul class="index-list">
+        {sectors.map((s) => (
+          <li><a href={`/industries/${s.slug}`}><span class="peek"><img src={img(s.photo, 500, 375)} alt="" loading="lazy" /></span><strong>{s.name}</strong><span>{s.sub.join(' · ')}</span><em>Explore</em></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section-tight alt">
+    <div class="wrap">
+      <div class="section-head" style="margin-bottom:32px">
+        <p class="eyebrow">How it starts</p>
+        <h2 class="h2" data-split>From one workflow to <em>a whole operating system</em></h2>
+      </div>
+      <ol class="ladder">
+        {ladder.map((l, i) => <li><b>{String(i + 1).padStart(2, '0')}</b><h3 class="h3">{l.title}</h3><p>{l.text}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <CtaBlock title="Don’t see your industry? If it runs on people and sites, it fits." text="Water, cement, agri-processing, textiles, warehousing: if your work is heavy on people, machines and paperwork, the same six engines apply. Show us one workflow." />
+</Base>

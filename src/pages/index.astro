@@ -1,26 +1,25 @@
 ---
 import Base from '../layouts/Base.astro';
-import { pillars, services, solutions, testimonials, process, img, solutionPhoto, type PhotoKey } from '../data/site';
-
-const industries = solutions.filter((s) => s.group === 'industries');
+import { pillars, services, sectors, engines, proofs, testimonials, process, img, type PhotoKey } from '../data/site';
 
 const heroWords: { t: string; it?: boolean; pop?: { key: PhotoKey; at: number; style: string; rot?: number } }[] = [
   { t: 'Software' },
   { t: 'that' },
-  { t: 'runs', pop: { key: 'siteManager', at: 0.06, style: 'width:17vw;height:22vw;left:20%;top:-62%', rot: -8 } },
-  { t: 'sites,', it: true, pop: { key: 'crane', at: 0.2, style: 'width:24vw;height:16vw;left:42%;top:58%', rot: 6 } },
-  { t: 'stores,', it: true, pop: { key: 'aisle', at: 0.36, style: 'width:20vw;height:14vw;left:18%;top:-50%', rot: -5 } },
-  { t: 'factories', it: true, pop: { key: 'factory', at: 0.52, style: 'width:24vw;height:16vw;left:50%;top:62%', rot: 7 } },
+  { t: 'runs', pop: { key: 'siteManager', at: 0.05, style: 'width:17vw;height:22vw;left:20%;top:-62%', rot: -8 } },
+  { t: 'plants,', it: true, pop: { key: 'blastFurnace', at: 0.17, style: 'width:24vw;height:16vw;left:42%;top:58%', rot: 6 } },
+  { t: 'mines,', it: true, pop: { key: 'mineHaul', at: 0.3, style: 'width:22vw;height:15vw;left:18%;top:-50%', rot: -5 } },
+  { t: 'ports,', it: true, pop: { key: 'portDusk', at: 0.43, style: 'width:24vw;height:16vw;left:46%;top:62%', rot: 7 } },
+  { t: 'sites', it: true, pop: { key: 'crane', at: 0.56, style: 'width:20vw;height:14vw;left:24%;top:-54%', rot: -4 } },
   { t: '&' },
   { t: 'the' },
-  { t: 'people', pop: { key: 'team', at: 0.7, style: 'width:20vw;height:14vw;left:30%;top:-56%', rot: -6 } },
+  { t: 'people', pop: { key: 'siteTeam', at: 0.72, style: 'width:20vw;height:14vw;left:30%;top:-56%', rot: -6 } },
   { t: 'behind', it: true },
   { t: 'them.' },
 ];
 
 // Statement: plain words light up on scroll; chips are inline photos.
 const statement: (string | { chip: PhotoKey } | { em: string })[] = [
-  'We', 'turn', { chip: 'warehouse' }, 'busy,', 'people-dependent', 'businesses', 'into', { chip: 'analytics' }, 'companies', 'that', 'run', 'on', { em: 'systems.' },
+  'We', 'turn', { chip: 'windFarm' }, 'work-heavy,', 'people-heavy', 'operations', 'into', { chip: 'analytics' }, 'companies', 'that', 'run', 'on', { em: 'systems.' },
 ];
 
 const stackSteps = process.map((p, i) => ({
@@ -30,12 +29,12 @@ const stackSteps = process.map((p, i) => ({
 }));
 ---
 <Base
-  title="Butterslate | Software, websites and automation for physical businesses"
-  description="Butterslate builds ERPs, CRMs, websites, apps and automations for construction, EPC, solar, manufacturing and retail businesses. One team, one system for your whole business."
+  title="Butterslate | Automation and operations software for heavy industry"
+  description="Butterslate is a high-end automation agency for work-heavy industries: energy and renewables, mining, construction, EPC and MEP, manufacturing, ports, shipping and logistics. One operations core, connected and watched by AI."
   home
 >
   <section class="hero-pin" aria-labelledby="hero-title">
-    <h1 id="hero-title" class="sr-only">Software that runs sites, stores, factories and the people behind them.</h1>
+    <h1 id="hero-title" class="sr-only">Software that runs plants, mines, ports, sites and the people behind them.</h1>
     <div class="hero-track" aria-hidden="true">
       {heroWords.map((w) => (
         <span class={`hero-word ${w.it ? 'it' : ''}`}>
@@ -50,8 +49,8 @@ const stackSteps = process.map((p, i) => ({
     </div>
     <div class="hero-scrollhint"><i></i>Scroll</div>
     <div class="hero-intro">
-      <p class="mt-0">Butterslate designs and builds ERPs, CRMs, websites, apps and automations for businesses that run on the ground. One team, one connected system for your sites, stores, stock, sales and accounts.</p>
-      <a class="btn btn-primary" href="/book-a-call">Book a discovery call</a>
+      <p class="mt-0">Butterslate is a high-end automation agency for work-heavy industries: energy, mining, construction, manufacturing, ports and logistics. We build the software that runs your plants, sites, fleets and people, then connect it into one system with AI on watch.</p>
+      <a class="btn btn-primary" href="/book-a-call">Book an operations audit</a>
     </div>
   </section>
 
@@ -67,11 +66,78 @@ const stackSteps = process.map((p, i) => ({
       </p>
     </div>
     <div class="expand">
-      <div class="expand-media"><img src={img('siteTeam', 2000)} alt="Construction team reviewing work on site" /></div>
+      <div class="expand-media"><img src={img('mineConveyor', 2000)} alt="Conveyor system running through an open-pit mine" /></div>
       <div class="expand-copy">
-        <p>Run the company on systems,</p>
+        <p>Run the operation on systems,</p>
         <p>not on memory.</p>
-        <small>We call it your BIOS: a Business Integrated Operating System. Every task tracked, every approval recorded and every number live, whoever is in the office today.</small>
+        <small>We call it your BIOS: a Business Integrated Operating System. Every shift, machine, purchase and rupee tracked and connected, whoever is on site today.</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="operations-core">
+    <div class="wrap">
+      <div class="stack-head">
+        <div>
+          <p class="eyebrow">Where every industry lands</p>
+          <h2 class="h2" data-split>Six engines. <em>Every heavy industry.</em></h2>
+          <p class="lede mt-s">A solar O&amp;M team, a quarry, a port and a builder look nothing alike. Underneath, they run on the same six engines. We build each one around your workflow, then connect them into your BIOS.</p>
+        </div>
+        <a class="btn btn-ghost" href="/industries#matrix">See it for your industry</a>
+      </div>
+      <div class="core-grid" data-stagger>
+        {engines.map((e, i) => (
+          <article class={`core-card ${e.id === 'command' ? 'is-ai' : ''}`}>
+            <span class="n">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{e.name}</h3>
+            <span class="line">{e.line}</span>
+            <p>{e.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark ind" data-carousel>
+    <div class="wrap">
+      <p class="eyebrow">Industries</p>
+      <h2 class="h2 mb-m" data-split>Built for industries that <em>move the world</em></h2>
+      <div class="ind-tabs" role="tablist" aria-label="Industries">
+        {sectors.map((s) => <button type="button">{s.name}</button>)}
+      </div>
+      <div class="ind-stage">
+        <div class="ind-media">
+          {sectors.map((s) => <img src={img(s.photo, 1400)} alt={s.name} loading="lazy" />)}
+        </div>
+        <div class="ind-card">
+          {sectors.map((s) => (
+            <div class="ind-slide">
+              <ul class="sub-chips">{s.sub.map((x) => <li>{x}</li>)}</ul>
+              <h3>{s.headline}</h3>
+              <p>{s.summary}</p>
+              <a class="textlink" href={`/industries/${s.slug}`}>Explore {s.name.toLowerCase()}</a>
+            </div>
+          ))}
+          <div class="ind-controls mt-m">
+            <button class="ind-arrow" type="button" data-prev aria-label="Previous industry">‹</button>
+            {sectors.map((s) => <button class="ind-dot" type="button" aria-label={`Show ${s.name}`}></button>)}
+            <button class="ind-arrow" type="button" data-next aria-label="Next industry">›</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="section-head" style="margin-bottom:28px">
+        <p class="eyebrow">Why now</p>
+        <h2 class="h2" data-split>Heavy industry is scaling <em>faster than its paperwork</em></h2>
+      </div>
+      <div class="proof-band">
+        {proofs.map((p) => (
+          <div class="proof"><strong>{p.value}</strong><span>{p.label}</span><a href={p.href} target="_blank" rel="noopener">{p.source}</a></div>
+        ))}
       </div>
     </div>
   </section>
@@ -79,9 +145,9 @@ const stackSteps = process.map((p, i) => ({
   <section class="section" id="what-we-build">
     <div class="wrap svc">
       <div class="svc-head">
-        <p class="eyebrow">Our services</p>
-        <h2 class="h2" data-split>What we bring to the table</h2>
-        <p class="lede">A hybrid team of engineers, designers and marketers, so the system that runs your operations and the engine that brings in customers are built together.</p>
+        <p class="eyebrow">What we build</p>
+        <h2 class="h2" data-split>Everything your operation <em>runs on</em></h2>
+        <p class="lede">Engineers and business analysts who start on your shop floor, not in a slide deck. We build the software, automate the busywork and connect it to the systems you already have.</p>
         <a class="btn btn-primary mt-m" href="/services">Explore all services</a>
       </div>
       <div>
@@ -100,48 +166,19 @@ const stackSteps = process.map((p, i) => ({
 
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track">
-      {[...Array(2)].map(() => [...industries.map((s) => s.name), 'Founders', 'D2C brands', 'Agencies'].map((n) => <span>{n}</span>))}
+      {[...Array(2)].map(() => ['Solar', 'Wind', 'Power', 'Mining', 'Metals', 'Construction', 'EPC', 'MEP', 'Real estate', 'Manufacturing', 'Ports', 'Shipping', 'Logistics', 'Procurement'].map((n) => <span>{n}</span>))}
     </div>
   </div>
 
-  <section class="section dark ind" data-carousel>
-    <div class="wrap">
-      <p class="eyebrow">Industries</p>
-      <h2 class="h2 mb-m" data-split>Built for businesses that run <em>on the ground</em></h2>
-      <div class="ind-tabs" role="tablist" aria-label="Industries">
-        {industries.map((s) => <button type="button">{s.name}</button>)}
-      </div>
-      <div class="ind-stage">
-        <div class="ind-media">
-          {industries.map((s) => <img src={img(solutionPhoto[s.slug], 1400)} alt={s.name} loading="lazy" />)}
-        </div>
-        <div class="ind-card">
-          {industries.map((s) => (
-            <div class="ind-slide">
-              <h3>{s.headline}</h3>
-              <p>{s.summary}</p>
-              <ul>{s.build.slice(0, 3).map((b) => <li>{b.title}</li>)}</ul>
-              <a class="textlink" href={`/solutions/${s.slug}`}>Explore {s.name.toLowerCase()}</a>
-            </div>
-          ))}
-          <div class="ind-controls mt-m">
-            <button class="ind-arrow" type="button" data-prev aria-label="Previous industry">‹</button>
-            {industries.map((s) => <button class="ind-dot" type="button" aria-label={`Show ${s.name}`}></button>)}
-            <button class="ind-arrow" type="button" data-next aria-label="Next industry">›</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <section class="section dark" style="padding-top:0">
     <div class="wrap">
       <div class="stack-head">
         <div>
           <p class="eyebrow">How we work</p>
-          <h2 class="h2" data-split>From messy workflows to <em>one clear system</em></h2>
+          <h2 class="h2" data-split>From registers and radios to <em>one clear system</em></h2>
         </div>
-        <a class="btn btn-ghost" href="/book-a-call">Start with a discovery call</a>
+        <a class="btn btn-ghost" href="/book-a-call">Start with an operations audit</a>
       </div>
       {stackSteps.map((s, i) => (
         <article class="stack-card">
@@ -189,16 +226,16 @@ const stackSteps = process.map((p, i) => ({
   </section>
 
   <section class="final">
-    <div class="final-img" style="width:22vw;height:15vw;left:4%;top:12%"><img src={img('solarRoof', 800)} alt="" loading="lazy" /></div>
+    <div class="final-img" style="width:22vw;height:15vw;left:4%;top:12%"><img src={img('windAerial', 800)} alt="" loading="lazy" /></div>
     <div class="final-img" style="width:17vw;height:22vw;right:6%;top:8%"><img src={img('siteManager', 700)} alt="" loading="lazy" /></div>
-    <div class="final-img" style="width:20vw;height:14vw;left:10%;bottom:6%"><img src={img('boxes', 800)} alt="" loading="lazy" /></div>
-    <div class="final-img" style="width:22vw;height:15vw;right:9%;bottom:10%"><img src={img('analytics', 800)} alt="" loading="lazy" /></div>
+    <div class="final-img" style="width:20vw;height:14vw;left:10%;bottom:6%"><img src={img('containers', 800)} alt="" loading="lazy" /></div>
+    <div class="final-img" style="width:22vw;height:15vw;right:9%;bottom:10%"><img src={img('mineHaul', 800)} alt="" loading="lazy" /></div>
     <div class="final-copy">
-      <p class="eyebrow" style="justify-content:center">Got something in the works?</p>
-      <h2 class="display" data-split>Let’s get your business <em>running on systems</em></h2>
+      <p class="eyebrow" style="justify-content:center">Show us one workflow</p>
+      <h2 class="display" data-split>Let’s put your operation <em>on one system</em></h2>
       <div class="btn-row" style="justify-content:center">
-        <a class="btn btn-primary" href="/book-a-call">Book a discovery call</a>
-        <a class="btn btn-ghost" href="/pricing">See pricing</a>
+        <a class="btn btn-primary" href="/book-a-call">Book an operations audit</a>
+        <a class="btn btn-ghost" href="/industries">Explore industries</a>
       </div>
     </div>
   </section>
