@@ -9,7 +9,7 @@ const { solution } = Astro.props;
 const svc = services.filter((s) => solution.services.includes(s.slug));
 const others = solutions.filter((s) => s.group === solution.group && s.slug !== solution.slug);
 ---
-<Base title={`For ${solution.name.toLowerCase()}`} description={`${solution.summary} ${solution.headline}.`}>
+<Base title={`ERP, CRM and software for ${solution.name.toLowerCase()}`} crumbs={[{ name: 'Solutions', path: '/solutions' }, { name: solution.name, path: `/solutions/${solution.slug}` }]} description={`${solution.summary} ${solution.headline}.`}>
   <section class="page-hero">
     <div class="wrap">
       <p class="crumbs"><a href="/solutions">Solutions</a> / {solution.name}</p>

@@ -10,7 +10,7 @@ const pillar = pillars.find((p) => p.id === service.pillar)!;
 const related = services.filter((s) => s.pillar === service.pillar && s.slug !== service.slug);
 const fits = solutions.filter((s) => service.goodFor.includes(s.slug));
 ---
-<Base title={service.name} description={`${service.summary} ${service.headline}. Butterslate builds it for your business.`}>
+<Base title={`${service.name} company in India`} crumbs={[{ name: 'Services', path: '/services' }, { name: service.name, path: `/services/${service.slug}` }]} schema={[{ '@context': 'https://schema.org', '@type': 'Service', name: service.name, serviceType: service.name, description: service.summary, provider: { '@id': 'https://www.butterslate.com/#organization' }, areaServed: [{ '@type': 'Country', name: 'India' }, 'Worldwide'], url: `https://www.butterslate.com/services/${service.slug}` }]} description={`${service.summary} ${service.headline}. Butterslate builds it for your business.`}>
   <section class="page-hero">
     <div class="wrap">
       <p class="crumbs"><a href="/services">Services</a> / <a href={`/services#${pillar.id}`}>{pillar.name}</a></p>

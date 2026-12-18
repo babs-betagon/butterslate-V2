@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /book-a-call?
 
 Sitemap: https://www.butterslate.com/sitemap-index.xml

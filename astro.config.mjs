@@ -42,5 +42,19 @@ export default defineConfig({
   site: 'https://www.butterslate.com',
   trailingSlash: 'ignore',
   build: { format: 'directory' },
-  integrations: [sitemap(), brandSlate()],
+  integrations: [
+    sitemap({
+      // List the exact URLs the site serves (no trailing slash), so Google never meets a redirect.
+      serialize(item) {
+        const url = new URL(item.url);
+        if (url.pathname !== '/') url.pathname = url.pathname.replace(/\/$/, '');
+        item.url = url.href;
+        item.lastmod = new Date().toISOString();
+        item.changefreq = url.pathname === '/' ? 'weekly' : 'monthly';
+        item.priority = url.pathname === '/' ? 1.0 : url.pathname.split('/').length > 2 ? 0.7 : 0.8;
+        return item;
+      },
+    }),
+    brandSlate(),
+  ],
 });

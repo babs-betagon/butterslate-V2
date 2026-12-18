@@ -25,7 +25,7 @@ const faqs = [
   ['How do payments work?', 'Payments are processed securely through Razorpay. Projects are usually billed in milestones.'],
 ];
 ---
-<Base title="Pricing" description="Website plans from ₹20,000 with monthly care from ₹2,000. ERP, CRM and custom software quoted per project. Add-ons for SEO, WhatsApp automation, e-commerce and more.">
+<Base title="Pricing: websites, ERP, CRM and automation" schema={[{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }]} description="Website plans from ₹20,000 with monthly care from ₹2,000. ERP, CRM and custom software quoted per project. Add-ons for SEO, WhatsApp automation, e-commerce and more.">
   <section class="page-hero">
     <div class="wrap">
       <h1 class="display" data-split>Grow at your own pace</h1>

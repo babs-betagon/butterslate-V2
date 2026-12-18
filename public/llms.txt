@@ -1,0 +1,19 @@
+# Butterslate
+
+> Butterslate (Butterslate Labs Pvt Ltd) is a technology studio based in Bengaluru, India. It designs and builds ERP systems, CRMs, custom software, websites, mobile apps and business automation for operation-heavy businesses such as construction, real estate, EPC and MEP contractors, solar and energy, manufacturing, logistics and retail chains. Founded by Subham Mohanty.
+
+Butterslate calls its approach a BIOS (Business Integrated Operating System): one connected system for sales, operations, people and money, so a company runs on tracked systems rather than on individual memory.
+
+## Main pages
+- [Home](https://www.butterslate.com/): what Butterslate builds and for whom
+- [Services](https://www.butterslate.com/services): ERP, CRM, custom software, dashboards, websites, MVPs, UI/UX, automation and AI, cloud, cybersecurity, branding, marketing, SEO, maintenance
+- [Solutions by industry](https://www.butterslate.com/solutions): construction and real estate, EPC and MEP, solar, manufacturing, retail chains, startups, small businesses, D2C brands, agencies
+- [Pricing](https://www.butterslate.com/pricing): website plans from ₹20,000; business systems quoted per project from ₹1,00,000
+- [Work](https://www.butterslate.com/work): selected client work
+- [About](https://www.butterslate.com/about): the founder story
+- [Book a discovery call](https://www.butterslate.com/book-a-call)
+
+## Contact
+- Email: hello@butterslate.com
+- Phone and WhatsApp: +91 90402 20342
+- Location: Bengaluru, India; clients across India and worldwide

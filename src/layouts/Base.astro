@@ -3,14 +3,63 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
+import { contact, googleSiteVerification } from '../data/site';
+
 interface Props {
   title: string;
   description: string;
   home?: boolean;
+  noindex?: boolean;
+  /** Extra JSON-LD objects for this page (services, FAQs). */
+  schema?: Record<string, unknown>[];
+  /** Breadcrumb trail after Home, e.g. [{ name: 'Services', path: '/services' }]. */
+  crumbs?: { name: string; path: string }[];
 }
-const { title, description, home = false } = Astro.props;
+const { title, description, home = false, noindex = false, schema = [], crumbs = [] } = Astro.props;
+const SITE = 'https://www.butterslate.com';
 const fullTitle = title.includes('Butterslate') ? title : `${title} | Butterslate`;
-const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', 'https://www.butterslate.com').href;
+const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', SITE).href;
+
+// Who Butterslate is, for Google's Knowledge Panel and brand searches.
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': ['Organization', 'ProfessionalService'],
+  '@id': `${SITE}/#organization`,
+  name: 'Butterslate',
+  legalName: 'Butterslate Labs Pvt Ltd',
+  alternateName: ['Butterslate Labs', 'Butter Slate'],
+  url: `${SITE}/`,
+  logo: { '@type': 'ImageObject', url: `${SITE}/logo.png`, width: 256, height: 256 },
+  image: `${SITE}/og.png`,
+  description: 'Butterslate builds ERP, CRM, custom software, websites and automation for operation-heavy businesses: construction, real estate, EPC, MEP, energy, manufacturing, logistics and retail.',
+  email: contact.email,
+  telephone: '+91-9040220342',
+  priceRange: '₹₹',
+  address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressRegion: 'Karnataka', addressCountry: 'IN' },
+  areaServed: [{ '@type': 'Country', name: 'India' }, 'Worldwide'],
+  founder: { '@type': 'Person', name: 'Subham Mohanty', sameAs: 'https://www.linkedin.com/in/smbab' },
+  contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', telephone: '+91-9040220342', email: contact.email, areaServed: 'IN', availableLanguage: ['English', 'Hindi'] }],
+  sameAs: contact.socials.map((s) => s.href),
+  knowsAbout: ['ERP development', 'CRM development', 'Custom software', 'Business process automation', 'Web development', 'Mobile app development', 'AI automation'],
+};
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${SITE}/#website`,
+  name: 'Butterslate',
+  alternateName: ['Butterslate Labs', 'butterslate.com'],
+  url: `${SITE}/`,
+  publisher: { '@id': `${SITE}/#organization` },
+  inLanguage: 'en-IN',
+};
+const breadcrumb = crumbs.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [{ name: 'Home', path: '/' }, ...crumbs].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.path, SITE).href.replace(/\/$/, c.path === '/' ? '/' : '') })),
+    }
+  : null;
+const jsonld = [organization, ...(home ? [website] : []), ...(breadcrumb ? [breadcrumb] : []), ...schema];
 ---
 <!doctype html>
 <html lang="en">
@@ -22,12 +71,24 @@ const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', 'https:/
     <link rel="canonical" href={canonical} />
     <meta name="theme-color" content="#400849" />
     <meta name="author" content="Butterslate Labs" />
+    {googleSiteVerification && <meta name="google-site-verification" content={googleSiteVerification} />}
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Butterslate" />
+    <meta property="og:locale" content="en_IN" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content="https://www.butterslate.com/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Butterslate: software that runs sites, stores and factories" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="https://www.butterslate.com/og.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {jsonld.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
     <meta name="twitter:site" content="@butterslate" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" href="/favicon.png" />

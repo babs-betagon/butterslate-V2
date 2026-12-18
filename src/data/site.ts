@@ -1,3 +1,6 @@
+// Google Search Console HTML-tag verification code (the content="..." value). Leave empty until Google gives one.
+export const googleSiteVerification = '';
+
 export const contact = {
   email: 'hello@butterslate.com',
   supportEmail: 'support@butterslate.com',
